@@ -49,6 +49,13 @@ for (const a of HL.apps) {
 }
 for (const p of pub) if (!seen.has(lc(p.name))) res.neu.push({ repo: p.name, pushed: p.pushed, beschreibung: p.desc });
 
+// Schutz vor einer unvollständigen Repo-Liste: lieber nichts tun als alles ausblenden
+const visible = HL.apps.length - HL.apps.filter(a => a.off && !res.ausgeblendet.includes(a.id)).length;
+if (!args.includes('--force') && (pub.length === 0 || res.ausgeblendet.length > Math.max(2, visible / 2))) {
+  console.error(`Abbruch: Repo-Liste wirkt unvollständig (${pub.length} öffentliche Repos, ${res.ausgeblendet.length} von ${visible} Apps würden ausgeblendet). Liste prüfen oder mit --force erzwingen.`);
+  process.exit(3);
+}
+
 if (res.changed) {
   HL.stand = today();
   if (!dry) save(data);

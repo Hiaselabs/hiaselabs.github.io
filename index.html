@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hiaselabs Apps</title>
+<meta name="claude:search" content="Showcase-Seite von Hiaselabs, die alle öffentlichen Apps aus dem GitHub-Konto grafisch vorstellt. Jede App hat ein eigenes Logo im Glitch-Stil, eine Kurzbeschreibung, Kernfunktionen, eine abspielbare Mini-Demo und einen Download- oder Öffnen-Link. Man kann nach Plattform filtern (Windows, Android, Browser); neue Repos erscheinen automatisch. Dunkle Seite mit Cyan- und Magenta-Farbversatz, wie ein Portfolio oder App-Store-Schaufenster.">
+<meta name="description" content="Alle Apps von Hiaselabs: kleine Werkzeuge für Windows, Android und den Browser, quelloffen auf GitHub.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0a0c11);--card:light-dark(#ffffff,#12151d);--line:light-dark(#dde2e8,#232836);--ink:light-dark(#0a0c11,#e9eef5);--mute:light-dark(#566070,#9aa4b4);--cy:light-dark(#008a96,#22e3f0);--mg:light-dark(#c8105f,#ff2e88);--scr:#05070b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#0a0c11;color:#e9eef5;padding-top:calc(env(safe-area-inset-top,0px) + 3rem);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,56px)}
+.hero p{color:#b4bdcc;max-width:34em;font-size:17px}
+.mark{font:700 clamp(22px,3vw,30px) "JetBrains Mono",monospace;margin-bottom:18px;color:#e9eef5}
+.mark i{font-style:normal;color:#22e3f0}
+.logo{width:100%;max-width:440px;justify-self:end;aspect-ratio:1}
+.logo svg{width:100%;height:100%}
+.g1{animation:jit 3.2s steps(1) infinite}
+.g2{animation:jit 3.2s steps(1) infinite reverse}
+@keyframes jit{0%,88%{transform:none}90%{transform:translate(4px,-2px)}93%{transform:translate(-3px,1px)}96%{transform:none}}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px}
+.stats b{display:block;font:700 34px "Space Grotesk",sans-serif;color:#22e3f0}
+.stats span{color:#9aa4b4;font-size:14px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.logo{justify-self:center;max-width:240px;order:-1}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="mark">hiaselabs<i>_</i></div>
+      <h1>Kleine Werkzeuge, die echte Probleme lösen.</h1>
+      <p>Apps aus Bayern für Windows, Android und den Browser – vom Versand im Lager über den Lärmschutz fürs Gehör bis zur lokalen KI am eigenen Rechner. Alles quelloffen auf GitHub.</p>
+      <div class="stats"><div><b id="nApps">–</b><span>Projekte</span></div><div><b id="nPlat">–</b><span>Plattformen</span></div><div><b id="nNew">–</b><span>diese Woche aktualisiert</span></div></div>
+    </div>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <g font-family="Space Grotesk,system-ui,sans-serif" font-weight="700" font-size="124" text-anchor="middle">
+          <text class="g1" x="96" y="140" fill="#22e3f0" opacity=".9">HL</text>
+          <text class="g2" x="104" y="140" fill="#ff2e88" opacity=".9">HL</text>
+          <text x="100" y="140" fill="#e9eef5">HL</text>
+        </g>
+        <rect x="18" y="86" width="60" height="5" fill="#22e3f0" class="g2"/>
+        <rect x="120" y="112" width="58" height="4" fill="#ff2e88" class="g1"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.bar h2{font-size:clamp(26px,3.4vw,36px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible,.act a:focus-visible,.demo:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;gap:14px;align-items:center}
+.ico{width:58px;height:58px;flex:none;border-radius:14px;background:#0a0c11;display:grid;place-items:center}
+.ico svg{width:40px;height:40px}
+.app h3{font-size:22px}
+.plat{font-size:13px;color:var(--mute)}
+.app p{margin:0;color:var(--mute)}
+.app ul{margin:0;padding-left:18px;font-size:15px}
+.app li{margin:2px 0}
+.demo{background:var(--scr);color:#dfe6f0;border-radius:12px;padding:12px 14px;font-size:14px;cursor:pointer;border:0;text-align:left;width:100%;font-family:Inter,sans-serif}
+.demo .row{display:flex;gap:10px;align-items:center;min-height:40px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;transition:background .3s}
+.meter{height:6px;background:#1b2030;border-radius:3px;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:width .5s}
+.demo small{display:block;color:#7d889a;font-size:13px;margin-top:6px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.act a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.act a.go{background:var(--cy);color:#05070b;border-color:var(--cy)}
+.wip,.fresh{border-style:dashed}
+.badge{font-size:13px;font-weight:600;color:var(--mg)}
+.upd{font-size:13px;color:var(--mute)}
+</style>
+<main class="band">
+  <div class="wrap">
+    <div class="bar">
+      <h2>Alle Apps</h2>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="upd" id="note">Die Demos zeigen Beispieldaten. Tippen schaltet zum nächsten Schritt.</p>
+  </div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+<footer class="band"><div class="wrap"><span>© Hiaselabs · Matthias · <span id="stand">täglich automatisch mit GitHub abgeglichen</span></span><a href="https://github.com/Hiaselabs">github.com/Hiaselabs</a></div></footer>
+
+<script src="data/apps.js"></script>
+<script>
+{
+const HL=window.HL||{icons:{},apps:[],ignore:[],user:'Hiaselabs'};
+const C={g:'#3ee08f',o:'#ffb020',r:'#ff4d5e',c:'#22e3f0',m:'#ff2e88'};
+const F=[['all','Alle'],['win','Windows'],['android','Android'],['web','Browser'],['mac','Mac'],['linux','Linux']];
+const PN={win:1,android:1,web:1,mac:1,linux:1};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ico=k=>{const s=HL.icons[k]||HL.icons.repo||'';return `<svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g stroke="#22e3f0" transform="translate(-1.5 0)">${s}</g><g stroke="#ff2e88" transform="translate(1.5 0)">${s}</g><g stroke="#e9eef5">${s}</g></svg>`};
+const day=s=>new Date(s+'T12:00:00');
+const ago=s=>s?(Date.now()-day(s))/864e5:1e9;
+const fmt=s=>day(s).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+const okUrl=u=>/^https:\/\//.test(u||'');
+let A=HL.apps.filter(a=>!a.off);
+let flt='all';
+const st={};
+const card=a=>{
+ const isNew=a.fresh||ago(a.seit)<14;
+ const badge=a.wip?'In Arbeit':a.fresh?'Neu auf GitHub':isNew?'Neu':'';
+ const demo=a.demo&&a.demo.length?`<button class="demo" id="demo-${esc(a.id)}" data-id="${esc(a.id)}" aria-label="Demo von ${esc(a.n)}, tippen für nächsten Schritt"><div class="row"><span class="dot"></span><span class="txt"></span></div><div class="meter"><i></i></div><small>Beispiel · Schritt <b class="st">1</b> von ${a.demo.length}</small></button>`:'';
+ return `<article class="app${a.wip?' wip':''}${a.fresh?' fresh':''}">
+<div class="top"><div class="ico">${ico(a.i)}</div><div><h3>${esc(a.n)}</h3><div class="plat">${esc(a.pl)}</div>${badge?`<div class="badge">${badge}</div>`:''}</div></div>
+<p>${esc(a.d)}</p>
+${a.f&&a.f.length?`<ul>${a.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+${demo}
+<div class="act">${(a.links||[]).filter(l=>okUrl(l[1])).map(l=>`<a href="${esc(l[1])}" class="${l[2]?'go':''}">${esc(l[0])}</a>`).join('')}</div>
+<div class="upd">${a.u?'Zuletzt aktualisiert: '+fmt(a.u):''}</div>
+</article>`};
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+function show(id){const a=A.find(x=>x.id===id),el=document.getElementById('demo-'+id);if(!a||!el)return;const k=(st[id]??0)%a.demo.length,[c,t,v]=a.demo[k];el.querySelector('.dot').style.background=C[c];el.querySelector('.txt').textContent=t;el.querySelector('.meter i').style.width=v+'%';el.querySelector('.meter i').style.background=C[c];el.querySelector('.st').textContent=k+1}
+function render(){
+ const used=F.filter(([k])=>k==='all'||A.some(a=>(a.p||[]).includes(k)));
+ if(!used.some(f=>f[0]===flt))flt='all';
+ chips.innerHTML=used.map(([k,l])=>`<button id="f-${k}" data-k="${k}" aria-pressed="${k===flt}">${l}</button>`).join('');
+ const list=A.filter(a=>flt==='all'||(a.p||[]).includes(flt));
+ grid.innerHTML=list.map(card).join('');
+ list.forEach(a=>{if(a.demo)show(a.id)});
+ document.getElementById('nApps').textContent=A.length;
+ document.getElementById('nPlat').textContent=new Set(A.flatMap(a=>(a.p||[]).filter(p=>PN[p]))).size;
+ document.getElementById('nNew').textContent=A.filter(a=>ago(a.u)<7).length;
+ if(HL.stand)document.getElementById('stand').textContent='Stand '+fmt(HL.stand)+' · täglich automatisch mit GitHub abgeglichen';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.k;render();try{localStorage.setItem('hl-f',flt)}catch(_){}});
+grid.addEventListener('click',e=>{const b=e.target.closest('.demo');if(!b)return;const id=b.dataset.id;st[id]=(st[id]??0)+1;show(id)});
+try{const s=localStorage.getItem('hl-f');if(F.some(f=>f[0]===s))flt=s}catch(_){}
+render();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{A.forEach(a=>{if(a.demo){st[a.id]=(st[a.id]??0)+1;show(a.id)}})},2600)}
+// Live-Abgleich mit GitHub (klappt auf GitHub Pages; in der Vorschau bleibt der Stand aus data/apps.js)
+const lc=s=>String(s).toLowerCase();
+const ign=new Set((HL.ignore||[]).map(lc));
+const nice=s=>String(s).replace(/[-_]+/g,' ').replace(/\s+$/,'').replace(/^./,c=>c.toUpperCase());
+fetch('https://api.github.com/users/'+encodeURIComponent(HL.user)+'/repos?per_page=100&type=owner').then(r=>r.ok?r.json():null).then(j=>{
+ if(!Array.isArray(j)||!j.length)return;
+ const pub=j.filter(x=>!x.private&&!x.fork&&!x.archived&&!ign.has(lc(x.name)));
+ const map=new Map(pub.map(x=>[lc(x.name),x]));
+ A=HL.apps.filter(a=>map.has(lc(a.r)));
+ A.forEach(a=>{const x=map.get(lc(a.r));if(x.pushed_at)a.u=x.pushed_at.slice(0,10)});
+ const known=new Set(HL.apps.map(a=>lc(a.r)));
+ const extra=pub.filter(x=>!known.has(lc(x.name))).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).map(x=>({id:'gh-'+lc(x.name).replace(/[^a-z0-9]+/g,'-'),r:x.name,n:nice(x.name),i:'repo',p:[],pl:x.language?x.language+' · GitHub':'GitHub',d:x.description||'Neues Projekt. Beschreibung, Logo und Demo folgen beim nächsten Abgleich.',f:[],links:[['Ansehen',x.html_url,1]],u:(x.pushed_at||'').slice(0,10),fresh:1}));
+ A=extra.concat(A);
+ render();
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>

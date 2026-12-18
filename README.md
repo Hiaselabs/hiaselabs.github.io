@@ -8,8 +8,10 @@ Die Showcase-Seite aller öffentlichen Hiaselabs-Apps: Logo im Glitch-Stil, Kurz
 
 ## Wie sie aktuell bleibt
 
-- **Live:** Beim Öffnen fragt die Seite die öffentlichen Repos von [github.com/Hiaselabs](https://github.com/Hiaselabs) ab. Private Repos verschwinden sofort, neue Repos erscheinen als einfache Karte „Neu auf GitHub“, die Daten „Zuletzt aktualisiert“ sind immer frisch.
-- **Täglich:** Eine geplante Aufgabe gleicht `data/apps.js` mit GitHub ab und schreibt für jedes neue öffentliche Repo eine vollständige Karte (Beschreibung, Kernfunktionen, Demo, Icon, Download-Links aus den Releases). Danach wird hier committet.
+- **Live:** Beim Öffnen und danach alle 5 Minuten fragt die Seite selbst die öffentlichen Repos von [github.com/Hiaselabs](https://github.com/Hiaselabs) ab. Die Anzeige unten rechts zeigt, wann sie zuletzt nachgeschaut hat und wann die nächste Prüfung kommt. Neue Commits erscheinen sofort in der Aktivitätsgrafik, die Karte rückt nach oben und blinkt kurz. Private Repos verschwinden sofort, neue Repos erscheinen als einfache Karte „Neu auf GitHub“.
+- **Sortierung:** Die Apps stehen nach letzter Änderung (jüngster Commit ohne Merge), die neueste oben.
+- **Aktivität:** Kalender wie bei GitHub (Änderungen je Tag über alle Projekte), darunter je Projekt die Änderungen pro Woche und eine Liste der letzten Änderungen. Die Daten kommen aus `data/aktivitaet.js` und werden live ergänzt.
+- **Täglich:** Eine geplante Aufgabe gleicht `data/apps.js` mit GitHub ab, schreibt für jedes neue öffentliche Repo eine vollständige Karte (Beschreibung, Kernfunktionen, Demo, Icon, Download-Links aus den Releases) und erneuert `data/aktivitaet.js`. Danach wird hier committet.
 
 ## Aufbau
 
@@ -17,9 +19,11 @@ Die Showcase-Seite aller öffentlichen Hiaselabs-Apps: Logo im Glitch-Stil, Kurz
 |---|---|
 | `index.html` | Die Seite, reines HTML ohne Build-Schritt |
 | `data/apps.js` | Alle Apps, eine pro Zeile. Der Kopfkommentar erklärt jedes Feld |
+| `data/aktivitaet.js` | Änderungsverlauf je Repo (Zeitpunkt, erste Zeile der Commit-Nachricht, Kurz-SHA), automatisch erzeugt |
 | `favicon.svg` | Das Glitch-HL-Logo |
 | `tools/sync.js` | Gleicht `data/apps.js` mit einer Repo-Liste ab: `node tools/sync.js repos.json` |
 | `tools/add.js` | Nimmt neue Apps auf oder ändert bestehende: `node tools/add.js neu.json` |
 | `tools/check.js` | Prüft die Daten: `node tools/check.js` |
+| `tools/aktivitaet.js` | Erneuert den Änderungsverlauf aus schlanken Git-Klonen: `node tools/aktivitaet.js --dir /tmp/hl-akt` |
 
 Repos, die nicht auf die Seite sollen, stehen in `data/apps.js` unter `ignore`.

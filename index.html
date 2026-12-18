@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hiaselabs Apps</title>
-<meta name="claude:search" content="Showcase-Seite von Hiaselabs, die alle öffentlichen Apps aus dem GitHub-Konto grafisch vorstellt. Jede App hat ein eigenes Logo im Glitch-Stil, eine Kurzbeschreibung, Kernfunktionen, eine abspielbare Mini-Demo und einen Download- oder Öffnen-Link. Man kann nach Plattform filtern (Windows, Android, Browser); neue Repos erscheinen automatisch. Dunkle Seite mit Cyan- und Magenta-Farbversatz, wie ein Portfolio oder App-Store-Schaufenster.">
+<meta name="claude:search" content="Showcase-Seite von Hiaselabs, die alle öffentlichen Apps aus dem GitHub-Konto grafisch vorstellt. Jede App hat ein eigenes Logo im Glitch-Stil, eine Kurzbeschreibung, Kernfunktionen, eine abspielbare Mini-Demo und einen Download- oder Öffnen-Link. Die Apps sind nach letzter Änderung sortiert. Eine Aktivitätsgrafik wie bei GitHub zeigt je Woche und je Projekt, wie viele Änderungen es gab, dazu eine Liste der letzten Änderungen. Die Seite prüft alle paar Minuten selbst bei GitHub nach neuen Änderungen und zeigt das mit einer Live-Anzeige. Man kann nach Plattform filtern (Windows, Android, Browser); neue Repos erscheinen automatisch. Dunkle Seite mit Cyan- und Magenta-Farbversatz, wie ein Portfolio oder App-Store-Schaufenster.">
 <meta name="description" content="Alle Apps von Hiaselabs: kleine Werkzeuge für Windows, Android und den Browser, quelloffen auf GitHub.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -64,6 +64,62 @@ a{color:inherit}
 </header>
 
 <style>
+.akt{border-bottom:1px solid var(--line);--h0:light-dark(#e6eaef,#1b2030);--h1:light-dark(#b9e7eb,#0e4a52);--h2:light-dark(#6ccbd4,#137a86);--h3:light-dark(#1d9fab,#1bb3c2);--h4:light-dark(#006a74,#22e3f0)}
+.akt h2{font-size:clamp(26px,3.4vw,36px)}
+.akt .sub{color:var(--mute);margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 20px;max-width:640px}
+.kpis>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpis b{display:block;font:700 clamp(20px,5vw,28px)/1.15 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.kpis b.nm{font-size:clamp(15px,4vw,22px)}
+.kpis span{color:var(--mute);font-size:13px;line-height:1.3;display:block;margin-top:4px}
+.chart{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px 12px}
+.chart svg{display:block;touch-action:manipulation}
+.chart text{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}
+.chart text.pn{fill:var(--ink);font-weight:600}
+.chart text.pc{fill:var(--mute);font-variant-numeric:tabular-nums}
+.chart .sep{stroke:var(--line)}
+.chart .hl{fill:none;stroke:var(--ink);stroke-width:2}
+.lg{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:13px;color:var(--mute);margin-top:8px}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:7px 10px;border-radius:8px;max-width:240px;opacity:0;transition:opacity .12s;box-shadow:0 4px 14px #0004}
+.tip.on{opacity:1}
+.tip b{display:block}
+.feed{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px}
+.feed li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.feed time{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.feed .who{font-weight:600}
+.feed .msg{grid-column:2;color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+.more{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:10px}
+.akt details{margin-top:16px;color:var(--mute);font-size:15px}
+.akt summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.akt table{border-collapse:collapse;width:100%;font-size:14px;color:var(--ink)}
+.akt th,.akt td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.akt td.n,.akt th.n{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h3{font-size:20px;margin-top:4px}
+</style>
+<section class="band akt" id="aktivitaet" aria-labelledby="aktH">
+  <div class="wrap">
+    <h2 id="aktH">Aktivität</h2>
+    <p class="sub">Wie viele Änderungen (Commits) es an den Projekten gab, je Tag und je Woche. Je kräftiger das Feld, desto mehr Änderungen.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="cols">
+      <div>
+        <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
+        <div class="lg" aria-hidden="true">weniger <i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> mehr</div>
+        <details><summary>Zahlen als Tabelle</summary><div id="tab"></div></details>
+      </div>
+      <div>
+        <h3>Letzte Änderungen</h3>
+        <ul class="feed" id="feed"></ul>
+        <button class="more" id="moreFeed" type="button">Mehr anzeigen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
 .bar h2{font-size:clamp(26px,3.4vw,36px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -92,6 +148,39 @@ a{color:inherit}
 .wip,.fresh{border-style:dashed}
 .badge{font-size:13px;font-weight:600;color:var(--mg)}
 .upd{font-size:13px;color:var(--mute)}
+.upd b{color:var(--ink);font-weight:600}
+.badge.chg{color:var(--cy)}
+.app.flash{animation:flash 2.4s ease-out 2}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--cy)}100%{box-shadow:0 0 0 3px transparent}}
+.sortnote{color:var(--mute);font-size:14px;margin:-12px 0 18px}
+/* Live-Anzeige: zeigt, wann die Seite selbst bei GitHub nachschaut */
+.live{position:fixed;z-index:20;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 28px)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px #0003}
+.pill:focus-visible,.panel button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.ld{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none;position:relative}
+.ld.ok{background:#1fb86a}.ld.warn{background:#f0a020}.ld.run{background:var(--cy)}
+.ld.run::after,.ld.beat::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid currentColor;color:var(--cy);animation:ring 1.1s ease-out infinite}
+.ld.beat::after{color:#1fb86a;animation-iteration-count:2}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
+.pill .cd{width:22px;height:22px;flex:none}
+.pill .cd circle{fill:none;stroke-width:3}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;width:300px;max-width:100%;box-shadow:0 10px 30px #0004;font-size:14px}
+.panel[hidden]{display:none}
+.panel h4{margin:0 0 6px;font:700 16px "Space Grotesk",sans-serif}
+.panel dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 12px}
+.panel dt{color:var(--mute)}.panel dd{margin:0}
+.panel .row2{display:flex;flex-wrap:wrap;gap:8px}
+.panel button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.panel button.go{background:var(--cy);color:#05070b;border-color:var(--cy)}
+.panel p{margin:0 0 10px;color:var(--mute)}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .2s}
+.prog.on{opacity:1}
+.prog i{position:absolute;top:0;bottom:0;width:35%;background:linear-gradient(90deg,transparent,var(--cy),var(--mg));animation:run 1.1s linear infinite}
+@keyframes run{from{left:-35%}to{left:100%}}
+.toast{position:fixed;z-index:25;left:50%;transform:translate(-50%,-20px);top:max(14px,env(safe-area-inset-top,0px));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:15px;max-width:min(92vw,460px);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 8px 24px #0005}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--cy)}
+main.band{padding-bottom:96px}
 </style>
 <main class="band">
   <div class="wrap">
@@ -99,10 +188,28 @@ a{color:inherit}
       <h2>Alle Apps</h2>
       <div class="chips" id="chips"></div>
     </div>
+    <p class="sortnote">Sortiert nach letzter Änderung, die neueste oben.</p>
     <div class="grid" id="grid"></div>
     <p class="upd" id="note">Die Demos zeigen Beispieldaten. Tippen schaltet zum nächsten Schritt.</p>
   </div>
 </main>
+
+<div class="prog" id="prog" aria-hidden="true"><i></i></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="live" id="live">
+  <div class="panel" id="panel" hidden>
+    <h4>Live-Abgleich mit GitHub</h4>
+    <p id="pText">Die Seite schaut alle 5 Minuten selbst bei GitHub nach, ob sich etwas geändert hat.</p>
+    <dl>
+      <dt>Zuletzt geprüft</dt><dd id="pLast">–</dd>
+      <dt>Nächste Prüfung</dt><dd id="pNext">–</dd>
+      <dt>Gefunden</dt><dd id="pFound">noch nichts</dd>
+      <dt>Gespeicherter Stand</dt><dd id="pStand">–</dd>
+    </dl>
+    <div class="row2"><button class="go" id="pNow" type="button">Jetzt prüfen</button><button id="pDemo" type="button" hidden>Beispiel abspielen</button><button id="pClose" type="button">Schließen</button></div>
+  </div>
+  <button class="pill" id="pill" type="button" aria-expanded="false" aria-controls="panel"><span class="ld" id="ld"></span><span id="lt">Live</span><svg class="cd" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="var(--line)"/><circle id="cdc" cx="11" cy="11" r="8" stroke="var(--cy)" stroke-dasharray="50.27" stroke-dashoffset="0" transform="rotate(-90 11 11)" stroke-linecap="round"/></svg></button>
+</div>
 
 <style>
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
@@ -111,67 +218,306 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <footer class="band"><div class="wrap"><span>© Hiaselabs · Matthias · <span id="stand">täglich automatisch mit GitHub abgeglichen</span></span><a href="https://github.com/Hiaselabs">github.com/Hiaselabs</a></div></footer>
 
 <script src="data/apps.js"></script>
+<script src="data/aktivitaet.js"></script>
 <script>
 {
-const HL=window.HL||{icons:{},apps:[],ignore:[],user:'Hiaselabs'};
+let HL=window.HL||{icons:{},apps:[],ignore:[],user:'Hiaselabs'};
 const C={g:'#3ee08f',o:'#ffb020',r:'#ff4d5e',c:'#22e3f0',m:'#ff2e88'};
 const F=[['all','Alle'],['win','Windows'],['android','Android'],['web','Browser'],['mac','Mac'],['linux','Linux']];
 const PN={win:1,android:1,web:1,mac:1,linux:1};
+const DAY=864e5,IV=5*60e3;
+const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const lc=s=>String(s).toLowerCase();
 const ico=k=>{const s=HL.icons[k]||HL.icons.repo||'';return `<svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g stroke="#22e3f0" transform="translate(-1.5 0)">${s}</g><g stroke="#ff2e88" transform="translate(1.5 0)">${s}</g><g stroke="#e9eef5">${s}</g></svg>`};
 const day=s=>new Date(s+'T12:00:00');
-const ago=s=>s?(Date.now()-day(s))/864e5:1e9;
+const ago=s=>s?(Date.now()-day(s))/DAY:1e9;
 const fmt=s=>day(s).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
 const okUrl=u=>/^https:\/\//.test(u||'');
+const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const hm=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+const dm=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short'});
+const nA=n=>n===1?'1 Änderung':n.toLocaleString('de-DE')+' Änderungen';
+const rel=t=>{if(!t)return'';const dd=Math.round((sod(Date.now())-sod(t))/DAY);if(dd<=0)return'heute, '+hm(t);if(dd===1)return'gestern, '+hm(t);if(dd<7)return'vor '+dd+' Tagen';const y=new Date(t).getFullYear()!==new Date().getFullYear();return new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short',year:y?'numeric':undefined})};
+const since=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'gerade eben':m===1?'vor 1 Min':m<60?'vor '+m+' Min':'vor '+Math.round(m/60)+' Std'};
+const kw=t=>{const d=new Date(sod(t));d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w1=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-w1)/DAY-3+(w1.getDay()+6)%7)/7)};
+// Merge-Nachricht durch den PR-Titel ersetzen, auf eine Zeile kürzen
+const msgOf=m=>{const L=String(m||'').split('\n');let s=L[0]||'';if(/^Merge (pull request|branch)/.test(s)){const t=L.slice(1).map(x=>x.trim()).find(Boolean);if(t)s=t}s=s.replace(/\s+/g,' ').trim();return s.length>110?s.slice(0,107)+'…':s};
+
+/* ---------- Änderungsverlauf ---------- */
+const CM=new Map(); // Repo (klein) -> [{t,m,x,h}] neueste zuerst
+function loadHLA(H){
+ let n=0;
+ for(const [r,list] of Object.entries((H&&H.repos)||{})){
+  const k=lc(r),old=CM.get(k)||[],have=new Set(old.map(c=>c.h));
+  const add=list.map(c=>({t:Date.parse(c[0]),m:c[1],x:!!c[2],h:c[3]||c[0]})).filter(c=>!isNaN(c.t)&&!have.has(c.h));
+  n+=add.length;CM.set(k,old.concat(add).sort((a,b)=>b.t-a.t));
+ }
+ return n;
+}
+loadHLA(window.HLA);
+let aktStand=window.HLA&&window.HLA.stand?Date.parse(window.HLA.stand):0;
+const commits=a=>CM.get(lc(a.r))||[];
+const work=a=>commits(a).filter(c=>!c.x);
+// Letzte Änderung = jüngster echter Commit (ohne Merge); Merges nur, wenn es sonst nichts gibt
+const lastT=a=>{const c=commits(a);if(c.length){const w=c.find(x=>!x.x);return (w||c[0]).t}return a.pt||(a.u?day(a.u).getTime():0)};
+const lastC=a=>{const c=commits(a);return c.find(x=>!x.x)||c[0]};
+
+/* ---------- Zuletzt gesehen ---------- */
+let seen=0;try{seen=+localStorage.getItem('hl-seen')||0}catch(_){}
+setTimeout(()=>{try{localStorage.setItem('hl-seen',String(Date.now()))}catch(_){}},8000);
+const liveHit=new Map(); // id -> Zeitpunkt, an dem die Live-Prüfung eine Änderung fand
+
+/* ---------- Karten ---------- */
 let A=HL.apps.filter(a=>!a.off);
 let flt='all';
 const st={};
+const sortA=()=>A.sort((a,b)=>lastT(b)-lastT(a)||String(a.n).localeCompare(String(b.n),'de'));
 const card=a=>{
- const isNew=a.fresh||ago(a.seit)<14;
- const badge=a.wip?'In Arbeit':a.fresh?'Neu auf GitHub':isNew?'Neu':'';
+ const isNew=a.fresh||ago(a.seit)<14,lt=lastT(a),c=commits(a);
+ const b=[];
+ if(a.wip)b.push(['','In Arbeit']);else if(a.fresh)b.push(['','Neu auf GitHub']);else if(isNew)b.push(['','Neu']);
+ if(liveHit.has(a.id))b.push(['chg','Gerade geändert']);else if(seen&&lt>seen)b.push(['chg','Geändert seit deinem letzten Besuch']);
  const demo=a.demo&&a.demo.length?`<button class="demo" id="demo-${esc(a.id)}" data-id="${esc(a.id)}" aria-label="Demo von ${esc(a.n)}, tippen für nächsten Schritt"><div class="row"><span class="dot"></span><span class="txt"></span></div><div class="meter"><i></i></div><small>Beispiel · Schritt <b class="st">1</b> von ${a.demo.length}</small></button>`:'';
- return `<article class="app${a.wip?' wip':''}${a.fresh?' fresh':''}">
-<div class="top"><div class="ico">${ico(a.i)}</div><div><h3>${esc(a.n)}</h3><div class="plat">${esc(a.pl)}</div>${badge?`<div class="badge">${badge}</div>`:''}</div></div>
+ const n=work(a).length,lc0=lastC(a);
+ const upd=lt?`Zuletzt geändert: <b>${esc(rel(lt))}</b>${lc0?' · '+esc(lc0.m):''}${n?' · insgesamt '+esc(nA(n)):''}`:'';
+ return `<article class="app${a.wip?' wip':''}${a.fresh?' fresh':''}" id="app-${esc(a.id)}">
+<div class="top"><div class="ico">${ico(a.i)}</div><div><h3>${esc(a.n)}</h3><div class="plat">${esc(a.pl)}</div>${b.map(([k,t])=>`<div class="badge ${k}">${t}</div>`).join('')}</div></div>
 <p>${esc(a.d)}</p>
 ${a.f&&a.f.length?`<ul>${a.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
 ${demo}
 <div class="act">${(a.links||[]).filter(l=>okUrl(l[1])).map(l=>`<a href="${esc(l[1])}" class="${l[2]?'go':''}">${esc(l[0])}</a>`).join('')}</div>
-<div class="upd">${a.u?'Zuletzt aktualisiert: '+fmt(a.u):''}</div>
+<div class="upd">${upd}</div>
 </article>`};
-const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+const grid=$('grid'),chips=$('chips');
 function show(id){const a=A.find(x=>x.id===id),el=document.getElementById('demo-'+id);if(!a||!el)return;const k=(st[id]??0)%a.demo.length,[c,t,v]=a.demo[k];el.querySelector('.dot').style.background=C[c];el.querySelector('.txt').textContent=t;el.querySelector('.meter i').style.width=v+'%';el.querySelector('.meter i').style.background=C[c];el.querySelector('.st').textContent=k+1}
-function render(){
+function renderCards(){
+ sortA();
  const used=F.filter(([k])=>k==='all'||A.some(a=>(a.p||[]).includes(k)));
  if(!used.some(f=>f[0]===flt))flt='all';
  chips.innerHTML=used.map(([k,l])=>`<button id="f-${k}" data-k="${k}" aria-pressed="${k===flt}">${l}</button>`).join('');
  const list=A.filter(a=>flt==='all'||(a.p||[]).includes(flt));
  grid.innerHTML=list.map(card).join('');
  list.forEach(a=>{if(a.demo)show(a.id)});
- document.getElementById('nApps').textContent=A.length;
- document.getElementById('nPlat').textContent=new Set(A.flatMap(a=>(a.p||[]).filter(p=>PN[p]))).size;
- document.getElementById('nNew').textContent=A.filter(a=>ago(a.u)<7).length;
- if(HL.stand)document.getElementById('stand').textContent='Stand '+fmt(HL.stand)+' · täglich automatisch mit GitHub abgeglichen';
+ $('nApps').textContent=A.length;
+ $('nPlat').textContent=new Set(A.flatMap(a=>(a.p||[]).filter(p=>PN[p]))).size;
+ $('nNew').textContent=A.filter(a=>Date.now()-lastT(a)<7*DAY).length;
+ if(HL.stand)$('stand').textContent='Stand '+fmt(HL.stand)+' · täglich automatisch mit GitHub abgeglichen, live alle 5 Minuten';
 }
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.k;render();try{localStorage.setItem('hl-f',flt)}catch(_){}});
+
+/* ---------- Aktivitätsgrafik ---------- */
+const chart=$('chart'),tip=$('tip');
+let G=null; // Geometrie der letzten Zeichnung für Hover
+const lvl=(v,max)=>v<=0?0:Math.min(4,Math.max(1,Math.ceil(4*v/max)));
+function renderChart(){
+ const rows=A.slice();
+ const all=rows.flatMap(a=>work(a).map(c=>({...c,a})));
+ const now=Date.now();
+ const first=all.length?Math.min(...all.map(c=>c.t)):now;
+ const cw=Math.max(260,chart.getBoundingClientRect().width-28);
+ const small=cw<520;
+ const LW=small?118:160,RW=30;
+ const thisMon=new Date(sod(now));thisMon.setDate(thisMon.getDate()-(thisMon.getDay()+6)%7);
+ const need=Math.max(10,Math.ceil((thisMon-sod(first))/(7*DAY))+3);
+ const avail=cw-LW-RW;
+ // so viele Wochen, wie bei ca. 22 px pro Feld hineinpassen, mindestens aber seit der ersten Änderung
+ const W=Math.max(6,Math.min(53,Math.floor(avail/14),Math.max(need,Math.floor(avail/22))));
+ const P=Math.max(14,Math.min(24,Math.floor(avail/W)));
+ const S=P-3;
+ const start=new Date(thisMon);start.setDate(start.getDate()-7*(W-1));
+ const t0=start.getTime();
+ const di=t=>Math.round((sod(t)-t0)/DAY);
+ // Tage und Wochen zählen
+ const dayN=new Array(W*7).fill(0),dayR=Array.from({length:W*7},()=>new Map());
+ const wk=rows.map(()=>new Array(W).fill(0)),wkM=rows.map(()=>new Array(W).fill(null));
+ rows.forEach((a,ri)=>{for(const c of work(a)){const d=di(c.t);if(d<0||d>=W*7)continue;dayN[d]++;dayR[d].set(a.n,(dayR[d].get(a.n)||0)+1);const w=Math.floor(d/7);wk[ri][w]++;if(!wkM[ri][w])wkM[ri][w]=c}});
+ const dMax=Math.max(1,...dayN),wMax=Math.max(1,...wk.flat());
+ const today=di(now);
+ const y0=22,yCal=y0,yHead=yCal+7*P+14,yRows=yHead+22,H=yRows+rows.length*P+4;
+ const x=w=>LW+w*P;
+ let o=`<svg width="${cw}" height="${H}" viewBox="0 0 ${cw} ${H}" role="img" aria-label="Änderungen je Tag und je Projekt pro Woche, letzte ${W} Wochen">`;
+ // Monatsnamen
+ let lastM=-1;const ML=[];
+ for(let w=0;w<W;w++){const d=new Date(t0);d.setDate(d.getDate()+7*w);let m=-1;for(let k=0;k<7;k++){const e=new Date(d);e.setDate(e.getDate()+k);if(e.getDate()===1||w===0&&k===0){m=e.getMonth();break}}if(m>=0&&m!==lastM&&(w<W-1||W<3)){ML.push([w,m]);lastM=m}}
+ if(ML.length>1&&(ML[1][0]-ML[0][0])*P<34)ML.shift();
+ ML.forEach(([w,m])=>{o+=`<text x="${x(w)}" y="14">${new Date(2026,m,1).toLocaleDateString('de-DE',{month:'short'})}</text>`});
+ // Kalender
+ o+=`<text class="pn" x="0" y="${yCal+P*5+S/2+4}">Alle Projekte</text><text x="0" y="${yCal+P*6+S/2+4}">je Tag</text>`;
+ ['Mo','','Mi','','Fr','',''].forEach((l,r)=>{if(l)o+=`<text x="${LW-8}" y="${yCal+r*P+S/2+4}" text-anchor="end">${l}</text>`});
+ for(let d=0;d<W*7;d++){if(d>today)continue;const w=Math.floor(d/7),r=d%7;o+=`<rect x="${x(w)}" y="${yCal+r*P}" width="${S}" height="${S}" rx="3" fill="var(--h${lvl(dayN[d],dMax)})"/>`}
+ o+=`<line class="sep" x1="0" x2="${cw}" y1="${yHead-6}" y2="${yHead-6}"/><text x="0" y="${yHead+10}">Je Projekt, Änderungen pro Woche</text><text x="${cw}" y="${yHead+10}" text-anchor="end">Σ</text>`;
+ // Projekte
+ const maxC=Math.floor((LW-10)/(small?6.6:7.2));
+ rows.forEach((a,ri)=>{
+  const y=yRows+ri*P,nm=a.n.length>maxC?a.n.slice(0,maxC-1)+'…':a.n;
+  o+=`<text class="pn" x="0" y="${y+S/2+4}">${esc(nm)}</text>`;
+  for(let w=0;w<W;w++){if(w*7>today)continue;o+=`<rect x="${x(w)}" y="${y}" width="${S}" height="${S}" rx="3" fill="var(--h${lvl(wk[ri][w],wMax)})"/>`}
+  o+=`<text class="pc" x="${cw}" y="${y+S/2+4}" text-anchor="end">${wk[ri].reduce((s,v)=>s+v,0)}</text>`;
+ });
+ o+=`<rect class="hl" id="hlr" x="-99" y="-99" width="${S+2}" height="${S+2}" rx="4"/></svg>`;
+ chart.querySelectorAll('svg').forEach(e=>e.remove());
+ chart.insertAdjacentHTML('beforeend',o);
+ G={rows,W,P,S,LW,cw,t0,yCal,yRows,dayN,dayR,wk,wkM,today};
+ renderKpis(all);renderFeed(all);renderTable(rows);
+}
+function hideTip(){tip.classList.remove('on');const h=document.getElementById('hlr');if(h){h.setAttribute('x',-99);h.setAttribute('y',-99)}}
+function hit(ev){
+ if(!G)return;const svg=chart.querySelector('svg');if(!svg)return;
+ const r=svg.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+ const w=Math.floor((px-G.LW)/G.P);
+ let html='',cx=0,cy=0;
+ if(px<G.LW&&py>=G.yRows){const ri=Math.floor((py-G.yRows)/G.P);if(G.rows[ri]&&ev.type==='click'){const el=$('app-'+G.rows[ri].id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}return hideTip()}
+ if(w<0||w>=G.W)return hideTip();
+ if(py>=G.yCal&&py<G.yCal+7*G.P){
+  const rr=Math.floor((py-G.yCal)/G.P),d=w*7+rr;if(d>G.today)return hideTip();
+  const t=G.t0+d*DAY+DAY/2,n=G.dayN[d];
+  const top=[...G.dayR[d]].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>esc(k)+' '+v).join(' · ');
+  html=`<b>${esc(new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</b>${esc(nA(n))}${top?'<br>'+top:''}`;
+  cx=G.LW+w*G.P;cy=G.yCal+rr*G.P;
+ }else if(py>=G.yRows){
+  const ri=Math.floor((py-G.yRows)/G.P),a=G.rows[ri];if(!a||w*7>G.today)return hideTip();
+  const ws=G.t0+w*7*DAY+DAY/2,we=ws+6*DAY,n=G.wk[ri][w],c=G.wkM[ri][w];
+  html=`<b>${esc(a.n)}</b>KW ${kw(ws)} · ${esc(dm(ws))} bis ${esc(dm(we))}<br>${esc(nA(n))}${c?'<br>Zuletzt: '+esc(c.m):''}`;
+  cx=G.LW+w*G.P;cy=G.yRows+ri*G.P;
+ }else return hideTip();
+ tip.innerHTML=html;tip.classList.add('on');
+ const h=document.getElementById('hlr');h.setAttribute('x',cx-1);h.setAttribute('y',cy-1);
+ const tw=tip.offsetWidth,th=tip.offsetHeight;
+ let lx=14+cx+G.S/2-tw/2;lx=Math.max(6,Math.min(chart.clientWidth-tw-6,lx));
+ let ly=16+cy-th-8;if(ly<4)ly=16+cy+G.S+8;
+ tip.style.left=lx+'px';tip.style.top=ly+'px';
+}
+chart.addEventListener('pointermove',hit);
+chart.addEventListener('click',hit);
+chart.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hideTip()});
+document.addEventListener('click',e=>{if(!chart.contains(e.target))hideTip()});
+function renderKpis(all){
+ const now=Date.now(),m30=all.filter(c=>now-c.t<30*DAY),w7=all.filter(c=>now-c.t<7*DAY);
+ const by=new Map();m30.forEach(c=>by.set(c.a.n,(by.get(c.a.n)||0)+1));
+ const top=[...by].sort((a,b)=>b[1]-a[1])[0];
+ const act=new Set(w7.map(c=>c.a.id)).size;
+ $('kpis').innerHTML=`<div><b>${m30.length.toLocaleString('de-DE')}</b><span>Änderungen in 30 Tagen</span></div><div><b>${act}</b><span>Projekte aktiv (7 Tage)</span></div><div><b class="nm">${top?esc(top[0]):'–'}</b><span>am aktivsten (30 Tage${top?', '+top[1]:''})</span></div>`;
+}
+let feedN=6;
+function renderFeed(all){
+ const L=all.slice().sort((a,b)=>b.t-a.t);
+ $('feed').innerHTML=L.slice(0,feedN).map(c=>`<li><time datetime="${new Date(c.t).toISOString()}">${esc(rel(c.t))}</time><span class="who">${esc(c.a.n)}</span><span class="msg">${esc(c.m)}</span></li>`).join('')||'<li><span class="msg">Noch keine Änderungen geladen.</span></li>';
+ $('moreFeed').hidden=L.length<=feedN;
+}
+$('moreFeed').addEventListener('click',()=>{feedN+=10;renderChart()});
+function renderTable(rows){
+ const now=Date.now();
+ $('tab').innerHTML=`<table><thead><tr><th>Projekt</th><th class="n">7 Tage</th><th class="n">30 Tage</th><th class="n">gesamt</th><th>zuletzt</th></tr></thead><tbody>${rows.map(a=>{const c=work(a);return `<tr><td>${esc(a.n)}</td><td class="n">${c.filter(x=>now-x.t<7*DAY).length}</td><td class="n">${c.filter(x=>now-x.t<30*DAY).length}</td><td class="n">${c.length}</td><td>${esc(rel(lastT(a)))}</td></tr>`}).join('')}</tbody></table>`;
+}
+
+function render(){renderCards();renderChart()}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.k;renderCards();try{localStorage.setItem('hl-f',flt)}catch(_){}});
 grid.addEventListener('click',e=>{const b=e.target.closest('.demo');if(!b)return;const id=b.dataset.id;st[id]=(st[id]??0)+1;show(id)});
 try{const s=localStorage.getItem('hl-f');if(F.some(f=>f[0]===s))flt=s}catch(_){}
 render();
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(renderChart,150)});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{A.forEach(a=>{if(a.demo){st[a.id]=(st[a.id]??0)+1;show(a.id)}})},2600)}
-// Live-Abgleich mit GitHub (klappt auf GitHub Pages; in der Vorschau bleibt der Stand aus data/apps.js)
-const lc=s=>String(s).toLowerCase();
-const ign=new Set((HL.ignore||[]).map(lc));
+
+/* ---------- Live-Abgleich mit GitHub ---------- */
+const LV={st:'idle',last:0,next:0,limit:0,found:[],showFound:0,first:true};
+const ign=()=>new Set((HL.ignore||[]).map(lc));
 const nice=s=>String(s).replace(/[-_]+/g,' ').replace(/\s+$/,'').replace(/^./,c=>c.toUpperCase());
-fetch('https://api.github.com/users/'+encodeURIComponent(HL.user)+'/repos?per_page=100&type=owner').then(r=>r.ok?r.json():null).then(j=>{
- if(!Array.isArray(j)||!j.length)return;
- const pub=j.filter(x=>!x.private&&!x.fork&&!x.archived&&!ign.has(lc(x.name)));
- const map=new Map(pub.map(x=>[lc(x.name),x]));
- A=HL.apps.filter(a=>map.has(lc(a.r)));
- A.forEach(a=>{const x=map.get(lc(a.r));if(x.pushed_at)a.u=x.pushed_at.slice(0,10)});
- const known=new Set(HL.apps.map(a=>lc(a.r)));
- const extra=pub.filter(x=>!known.has(lc(x.name))).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).map(x=>({id:'gh-'+lc(x.name).replace(/[^a-z0-9]+/g,'-'),r:x.name,n:nice(x.name),i:'repo',p:[],pl:x.language?x.language+' · GitHub':'GitHub',d:x.description||'Neues Projekt. Beschreibung, Logo und Demo folgen beim nächsten Abgleich.',f:[],links:[['Ansehen',x.html_url,1]],u:(x.pushed_at||'').slice(0,10),fresh:1}));
- A=extra.concat(A);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// Eigene Datendateien neu laden (holt den Stand der täglichen Aufgabe, ohne die Seite neu zu laden)
+function loadScript(src){return new Promise(res=>{const s=document.createElement('script');s.src=src+'?t='+Date.now();s.onload=()=>{s.remove();res(true)};s.onerror=()=>{s.remove();res(false)};document.head.appendChild(s)})}
+async function reloadData(){
+ const oldHL=window.HL,oldA=window.HLA;
+ if(await loadScript('data/apps.js')&&window.HL&&window.HL!==oldHL&&Array.isArray(window.HL.apps)&&window.HL.stand!==HL.stand){
+  const pt=new Map(HL.apps.map(a=>[a.id,a.pt]));HL=window.HL;HL.apps.forEach(a=>{if(pt.get(a.id))a.pt=pt.get(a.id)});A=HL.apps.filter(a=>!a.off);
+ }
+ if(await loadScript('data/aktivitaet.js')&&window.HLA&&window.HLA!==oldA){loadHLA(window.HLA);if(window.HLA.stand)aktStand=Date.parse(window.HLA.stand)}
+}
+async function check(){
+ if(LV.st==='run')return;
+ LV.st='run';ui();
+ const t0=Date.now(),found=[];
+ try{
+  await reloadData();
+  const r=await fetch('https://api.github.com/users/'+encodeURIComponent(HL.user)+'/repos?per_page=100&type=owner',{cache:'no-store'});
+  if(r.status===403||r.status===429){const rs=+r.headers.get('x-ratelimit-reset');LV.limit=rs?rs*1000:Date.now()+15*60e3;throw new Error('limit')}
+  if(!r.ok)throw new Error('http');
+  const j=await r.json();
+  if(!Array.isArray(j)||!j.length)throw new Error('leer');
+  const ig=ign(),pub=j.filter(x=>!x.private&&!x.fork&&!x.archived&&!ig.has(lc(x.name)));
+  const map=new Map(pub.map(x=>[lc(x.name),x]));
+  A=HL.apps.filter(a=>map.has(lc(a.r)));
+  A.forEach(a=>{const x=map.get(lc(a.r));if(x.pushed_at){a.pt=Date.parse(x.pushed_at);a.u=x.pushed_at.slice(0,10)}});
+  const known=new Set(HL.apps.map(a=>lc(a.r)));
+  const extra=pub.filter(x=>!known.has(lc(x.name))).map(x=>({id:'gh-'+lc(x.name).replace(/[^a-z0-9]+/g,'-'),r:x.name,n:nice(x.name),i:'repo',p:[],pl:x.language?x.language+' · GitHub':'GitHub',d:x.description||'Neues Projekt. Beschreibung, Logo und Demo folgen beim nächsten Abgleich.',f:[],links:[['Ansehen',x.html_url,1]],u:(x.pushed_at||'').slice(0,10),pt:Date.parse(x.pushed_at||0),fresh:1}));
+  A=extra.concat(A);
+  // Neue Commits nur für Repos holen, die seit dem letzten bekannten Commit gepusht wurden (schont das GitHub-Limit)
+  for(const a of A){
+   const x=map.get(lc(a.r));if(!x)continue;
+   const c=commits(a),lt=c.length?c[0].t:0,pt=Date.parse(x.pushed_at||0);
+   if(!(pt>lt+60e3))continue;
+   const q=lt?'&since='+new Date(lt-60e3).toISOString():'';
+   const rr=await fetch(`https://api.github.com/repos/${encodeURIComponent(HL.user)}/${encodeURIComponent(x.name)}/commits?per_page=100${q}`,{cache:'no-store'});
+   if(rr.status===403||rr.status===429){LV.limit=(+rr.headers.get('x-ratelimit-reset')||0)*1000;break}
+   if(!rr.ok)continue;
+   const cj=await rr.json();if(!Array.isArray(cj))continue;
+   const n=loadHLA({repos:{[a.r]:cj.map(k=>{const mg=(k.parents||[]).length>1;return[mg?k.commit.committer.date:k.commit.author.date,msgOf(k.commit.message),mg?1:0,String(k.sha||'').slice(0,7)]})}});
+   if(n&&!LV.first){found.push({a,n});liveHit.set(a.id,Date.now())}
+  }
+  await sleep(Math.max(0,900-(Date.now()-t0)));
+  LV.st='ok';LV.last=Date.now();LV.next=LV.last+IV;
+ }catch(e){
+  await sleep(Math.max(0,900-(Date.now()-t0)));
+  LV.last=Date.now();
+  if(e.message==='limit'){LV.st='limit';LV.next=Math.max(LV.limit+5e3,Date.now()+IV)}else{LV.st='off';LV.next=Date.now()+IV}
+ }
+ LV.first=false;
  render();
-}).catch(()=>{});
+ if(found.length)announce(found);
+ ui();
+}
+function announce(found){
+ LV.found=found.map(f=>({n:f.a.n,k:f.n,t:Date.now()})).concat(LV.found).slice(0,8);LV.showFound=Date.now();
+ const sum=found.reduce((s,f)=>s+f.n,0);
+ $('toast').innerHTML=`<b>${esc(nA(sum))}</b> gefunden: ${found.map(f=>esc(f.a.n)).join(', ')}`;
+ $('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),5000);
+ found.forEach(f=>{const el=$('app-'+f.a.id);if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
+ $('ld').classList.add('beat');setTimeout(()=>$('ld').classList.remove('beat'),2600);
+}
+// Beispiel für die Vorschau: so sieht es aus, wenn die Seite eine neue Änderung findet
+async function demo(){
+ $('pDemo').disabled=true;LV.st='run';ui();await sleep(1600);
+ const pool=A.filter(a=>!a.fresh);const a=pool[Math.floor(Math.random()*pool.length)]||A[0];
+ if(a){const n=1+Math.floor(Math.random()*2);loadHLA({repos:{[a.r]:Array.from({length:n},(_,i)=>[new Date(Date.now()-i*6e4).toISOString(),'Beispiel-Änderung '+(i+1)+' (nur Vorschau, nicht echt)',0,'demo'+Date.now()+i])}});liveHit.set(a.id,Date.now());LV.st='off';LV.last=Date.now();LV.next=LV.last+IV;render();announce([{a,n}])}
+ $('pDemo').disabled=false;ui();
+}
+function ui(){
+ const now=Date.now(),ld=$('ld'),lt=$('lt'),ring=$('cdc');
+ ld.className='ld'+(LV.st==='run'?' run':LV.st==='ok'?' ok':LV.st==='idle'?'':' warn')+(ld.classList.contains('beat')?' beat':'');
+ $('prog').classList.toggle('on',LV.st==='run');
+ const recent=LV.found.length&&now-LV.showFound<60e3;
+ lt.textContent=LV.st==='run'?'Prüfe GitHub …':recent?nA(LV.found.filter(f=>now-f.t<60e3).reduce((s,f)=>s+f.k,0))+' neu':LV.st==='ok'?'Live · '+since(LV.last):LV.st==='limit'?'GitHub-Pause bis '+hm(LV.next):LV.st==='off'?'Gespeicherter Stand':'Live';
+ const frac=LV.next&&LV.last?Math.max(0,Math.min(1,(LV.next-now)/(LV.next-LV.last))):1;
+ ring.style.strokeDashoffset=(50.27*(1-frac)).toFixed(2);
+ ring.parentNode.style.display=LV.st==='run'?'none':'';
+ $('pill').setAttribute('aria-label','Live-Abgleich: '+lt.textContent+'. Details öffnen');
+ if(!$('panel').hidden){
+  $('pText').textContent=LV.st==='limit'?'GitHub erlaubt ohne Anmeldung 60 Abfragen pro Stunde. Die Seite wartet kurz und prüft dann von selbst weiter.':LV.st==='off'?'GitHub ist von hier gerade nicht erreichbar (in der Vorschau oder offline). Du siehst den gespeicherten Stand. „Beispiel abspielen“ zeigt, wie eine gefundene Änderung aussieht.':'Die Seite schaut alle 5 Minuten selbst bei GitHub nach. Neue Änderungen erscheinen sofort oben, in der Grafik und als Hinweis.';
+  $('pLast').textContent=LV.last?hm(LV.last)+' ('+since(LV.last)+')':LV.st==='run'?'läuft gerade …':'noch nicht';
+  const m=Math.ceil((LV.next-now)/6e4);
+  $('pNext').textContent=LV.st==='run'?'läuft gerade':LV.next?(m<=1?'in unter 1 Min':'in '+m+' Min')+' ('+hm(LV.next)+')':'–';
+  $('pFound').textContent=LV.found.length?LV.found.slice(0,4).map(f=>f.n+' ('+f.k+', '+hm(f.t)+')').join(', '):'noch nichts seit dem Öffnen';
+  $('pStand').textContent=(HL.stand?'Karten '+day(HL.stand).toLocaleDateString('de-DE',{day:'numeric',month:'short'}):'')+(aktStand?' · Verlauf '+dm(aktStand)+', '+hm(aktStand):'');
+  $('pDemo').hidden=LV.st!=='off';
+  $('pNow').disabled=LV.st==='run';
+ }
+}
+$('pill').addEventListener('click',()=>{const p=$('panel');p.hidden=!p.hidden;$('pill').setAttribute('aria-expanded',String(!p.hidden));ui()});
+$('pClose').addEventListener('click',()=>{$('panel').hidden=true;$('pill').setAttribute('aria-expanded','false');$('pill').focus()});
+$('pNow').addEventListener('click',()=>check());
+$('pDemo').addEventListener('click',demo);
+setInterval(()=>{ui();if(!document.hidden&&LV.st!=='run'&&LV.next&&Date.now()>=LV.next)check()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LV.st!=='run'&&Date.now()>=LV.next)check()});
+check();
 }
 </script>
 </body>

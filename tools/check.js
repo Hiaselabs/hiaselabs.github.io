@@ -4,6 +4,10 @@ const PLAT = new Set(['win', 'android', 'web', 'mac', 'linux']);
 const COL = new Set(['c', 'm', 'g', 'o', 'r']);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[a-z0-9-]+$/;
+const IMG = /^img\/[a-z0-9-]+\.(webp|png|jpg|jpeg|svg)$/;
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
 // Icons dürfen nur einfache SVG-Formen enthalten
 const ICON_OK = /^(\s*<(path|rect|circle|ellipse|line|polyline|polygon)(\s+[a-z-]+='[^'<>"]*')*\s*\/>\s*)+$/;
 
@@ -41,6 +45,15 @@ function check(HL) {
     else a.links.forEach((l, i) => {
       if (!Array.isArray(l) || typeof l[0] !== 'string' || !/^https:\/\/[^\s"'<>]+$/.test(l[1] || '')) e.push(`${w}: links[${i}] braucht [Text, https-URL]`);
     });
+    if (a.x !== undefined && (typeof a.x !== 'string' || !a.x.trim())) e.push(`${w}: x muss ein Text sein`);
+    if (a.mehr !== undefined && (!Array.isArray(a.mehr) || a.mehr.length > 8 || a.mehr.some(x => typeof x !== 'string' || !x.trim()))) e.push(`${w}: mehr braucht bis zu 8 Texte`);
+    if (a.bilder !== undefined) {
+      if (!Array.isArray(a.bilder) || a.bilder.length > 8) e.push(`${w}: bilder muss eine Liste mit bis zu 8 Bildern sein`);
+      else a.bilder.forEach((b, i) => {
+        if (!Array.isArray(b) || typeof b[1] !== 'string' || !(IMG.test(b[0] || '') || /^https:\/\/[^\s"'<>]+$/.test(b[0] || ''))) e.push(`${w}: bilder[${i}] braucht [img/name.webp oder https-URL, Bildunterschrift, 1 = Hochformat]`);
+        else if (root && IMG.test(b[0]) && !fs.existsSync(path.join(root, b[0]))) e.push(`${w}: Bild ${b[0]} fehlt`);
+      });
+    }
     if (a.u !== undefined && !DATE.test(a.u)) e.push(`${w}: u ist kein Datum`);
     if (a.seit !== undefined && !DATE.test(a.seit)) e.push(`${w}: seit ist kein Datum`);
   }

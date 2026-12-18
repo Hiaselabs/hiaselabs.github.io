@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hiaselabs Apps</title>
-<meta name="claude:search" content="Showcase-Seite von Hiaselabs, die alle öffentlichen Apps aus dem GitHub-Konto grafisch vorstellt. Jede App hat ein eigenes Logo im Glitch-Stil, eine Kurzbeschreibung, Kernfunktionen, eine abspielbare Mini-Demo und einen Download- oder Öffnen-Link. Die Apps sind nach letzter Änderung sortiert. Eine Aktivitätsgrafik wie bei GitHub zeigt je Woche und je Projekt, wie viele Änderungen es gab, dazu eine Liste der letzten Änderungen. Die Seite prüft alle paar Minuten selbst bei GitHub nach neuen Änderungen und zeigt das mit einer Live-Anzeige. Man kann nach Plattform filtern (Windows, Android, Browser); neue Repos erscheinen automatisch. Dunkle Seite mit Cyan- und Magenta-Farbversatz, wie ein Portfolio oder App-Store-Schaufenster.">
+<meta name="claude:search" content="Showcase-Seite von Hiaselabs, die alle öffentlichen Apps aus dem GitHub-Konto grafisch vorstellt. Jede App hat ein eigenes Logo im Glitch-Stil, eine Kurzbeschreibung, Kernfunktionen, eine abspielbare Mini-Demo und einen Download- oder Öffnen-Link. Die Apps sind nach letzter Änderung sortiert. Eine Aktivitätsgrafik wie bei GitHub zeigt je Woche und je Projekt, wie viele Änderungen es gab, dazu eine Liste der letzten Änderungen. Die Seite prüft alle paar Minuten selbst bei GitHub nach neuen Änderungen und zeigt das mit einer Live-Anzeige. Ein Tipp auf eine App öffnet eine Detailansicht mit Bildschirmfotos, ausführlicher Beschreibung und allen Funktionen. Man kann nach Plattform filtern (Windows, Android, Browser); neue Repos erscheinen automatisch. Dunkle Seite mit Cyan- und Magenta-Farbversatz, wie ein Portfolio oder App-Store-Schaufenster.">
 <meta name="description" content="Alle Apps von Hiaselabs: kleine Werkzeuge für Windows, Android und den Browser, quelloffen auf GitHub.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -125,9 +125,17 @@ a{color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips button:focus-visible,.act a:focus-visible,.demo:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.chips button:focus-visible,.act a:focus-visible,.act button:focus-visible,.demo:focus-visible,.cov:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
-.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:border-color .2s}
+.app:hover{border-color:var(--cy)}
+.cov{display:block;position:relative;width:calc(100% + 40px);margin:-20px -20px 0;aspect-ratio:2/1;border:0;padding:0;border-radius:17px 17px 0 0;overflow:hidden;background:#05070b;cursor:pointer}
+.cov img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.cov.tall .fg{position:relative;object-fit:contain}
+.cov .bg,.zoom .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.45);transform:scale(1.2)}
+.cov .n{position:absolute;right:10px;bottom:10px;background:rgba(5,7,11,.8);color:#e9eef5;font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:12px}
+.poster{display:grid;place-items:center;background:#0a0c11 linear-gradient(rgba(34,227,240,.07) 1px,transparent 1px) 0 0/24px 24px,#0a0c11 linear-gradient(90deg,rgba(34,227,240,.07) 1px,transparent 1px) 0 0/24px 24px}
+.poster svg{width:88px;height:88px}
 .top{display:flex;gap:14px;align-items:center}
 .ico{width:58px;height:58px;flex:none;border-radius:14px;background:#0a0c11;display:grid;place-items:center}
 .ico svg{width:40px;height:40px}
@@ -143,7 +151,8 @@ a{color:inherit}
 .meter i{display:block;height:100%;width:0;transition:width .5s}
 .demo small{display:block;color:#7d889a;font-size:13px;margin-top:6px}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.act a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.act .dbtn{margin-left:auto}
 .act a.go{background:var(--cy);color:#05070b;border-color:var(--cy)}
 .wip,.fresh{border-style:dashed}
 .badge{font-size:13px;font-weight:600;color:var(--mg)}
@@ -190,9 +199,98 @@ main.band{padding-bottom:96px}
     </div>
     <p class="sortnote">Sortiert nach letzter Änderung, die neueste oben.</p>
     <div class="grid" id="grid"></div>
-    <p class="upd" id="note">Die Demos zeigen Beispieldaten. Tippen schaltet zum nächsten Schritt.</p>
+    <p class="upd" id="note">Eine App antippen zeigt Bilder und alle Details. Die Demos zeigen Beispieldaten, Tippen schaltet zum nächsten Schritt.</p>
   </div>
 </main>
+
+<style>
+body.lock{overflow:hidden}
+dialog.det{padding:0;border:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog.det::backdrop{background:rgba(5,7,11,.72);backdrop-filter:blur(4px)}
+@media(min-width:760px){dialog.det{width:min(1080px,94vw);height:auto;max-height:92vh;margin:4vh auto;border:1px solid var(--line);border-radius:22px}}
+.dh{position:sticky;top:0;z-index:3;display:flex;gap:14px;align-items:center;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));padding-top:max(12px,env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+.dh h2{font-size:clamp(22px,3vw,30px)}
+.dh .ico{width:52px;height:52px}
+.dh .ico svg{width:36px;height:36px}
+.xb{margin-left:auto;flex:none;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.xb:focus-visible,.zoom:focus-visible,.gnav:focus-visible,.pips button:focus-visible,.steps li:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.gal{position:relative;padding:18px 24px 0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.zoom{display:block;position:relative;width:100%;aspect-ratio:16/10;max-height:62vh;overflow:hidden;border:0;padding:0;border-radius:14px;background:#05070b;cursor:zoom-in}
+.zoom .fg{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.sl figcaption{font-size:14px;color:var(--mute);margin-top:8px;text-align:center}
+.gw{position:relative}
+.gnav{position:absolute;top:calc(50% - 15px);transform:translateY(-50%);width:44px;height:44px;border-radius:22px;border:0;background:rgba(5,7,11,.75);color:#e9eef5;font-size:26px;line-height:1;cursor:pointer;z-index:1}
+.gnav.p{left:10px}.gnav.n{right:10px}
+.pips{display:flex;justify-content:center;gap:4px;margin-top:4px}
+.pips button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.pips button::after{content:'';width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .2s,background .2s}
+.pips button[aria-current=true]::after{width:20px;background:var(--cy)}
+.stage{margin:18px 24px 0;border-radius:14px;padding:clamp(16px,4vw,36px);display:grid;place-items:center}
+.mock{width:100%;max-width:640px;background:var(--scr);color:#dfe6f0;border:1px solid #232836;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.mock.ph{max-width:300px;border:8px solid #1b2030;border-radius:34px;padding-top:10px}
+.mh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #1b2030;font-size:14px}
+.mh .ico{width:30px;height:30px;border-radius:8px}
+.mh .ico svg{width:22px;height:22px}
+.mh i{margin-left:auto;font-style:normal;font-size:12px;color:#7d889a}
+.mock.win .mh::before{content:'';width:42px;height:10px;flex:none;background:radial-gradient(circle,#ff4d5e 4px,transparent 5px) 0 0/14px 10px repeat-x;opacity:.8}
+.steps{list-style:none;margin:0;padding:8px;display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 12px;align-items:center;padding:10px 12px;border-radius:10px;opacity:.5;cursor:pointer;transition:opacity .3s,background .3s}
+.steps li.on{opacity:1;background:#141927}
+.steps .dot{width:12px;height:12px;border-radius:50%}
+.steps .m{grid-column:2;height:6px;background:#1b2030;border-radius:3px;overflow:hidden}
+.steps .m i{display:block;height:100%}
+.steps li.on .m i{animation:grow .7s ease-out}
+@keyframes grow{from{width:0}}
+.dbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;padding:22px 24px 30px}
+.dbody .lead{font-size:19px;color:var(--ink);margin:0 0 12px}
+.dbody p{color:var(--mute);margin:0 0 12px}
+.dbody h3{font-size:19px;margin:22px 0 10px}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.feat li{position:relative;padding-left:24px}
+.feat li::before{content:'';position:absolute;left:4px;top:.5em;width:8px;height:8px;background:var(--cy);transform:rotate(45deg)}
+.feat li.x::before{background:none;border:2px solid var(--mg);width:6px;height:6px}
+.side{display:flex;flex-direction:column;gap:18px}
+.side .scr{background:var(--scr);border-radius:12px;color:#dfe6f0}
+.side .scr b{display:block;padding:12px 16px 0;font:600 13px Inter,sans-serif;color:#7d889a}
+.facts{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;text-align:right;overflow-wrap:break-word}
+.side .act{margin-top:0}
+.mact{display:none}
+.side .hint{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:760px){.gal{padding:12px 12px 0}.gnav{display:none}.stage{margin:12px 12px 0}.dbody{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}.zoom{aspect-ratio:4/3}.mact{display:flex;margin:0 0 14px}.side .act{display:none}.wide .zoom{aspect-ratio:16/10}.hoch .zoom{aspect-ratio:4/5;max-height:70vh}}
+.lb{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.94);display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 12px 16px;gap:10px}
+.lb[hidden]{display:none}
+.lb img{width:100%;height:100%;object-fit:contain}
+.lb p{color:#cfd6e2;text-align:center;margin:0;font-size:15px}
+.lb .xb{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;background:#12151d;color:#e9eef5;border-color:#232836}
+.lb .gnav{top:50%;display:block}
+.lb .gnav.p{left:12px}.lb .gnav.n{right:12px}
+.lb .gnav[hidden]{display:none}
+.dlog{list-style:none;margin:0;padding:0}
+.dlog li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.dlog time{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:2px}
+</style>
+<dialog class="det" id="det" aria-labelledby="dT">
+  <div class="dh"><div class="ico" id="dI"></div><div><h2 id="dT"></h2><div class="plat" id="dP"></div><div class="badge" id="dB"></div></div><button class="xb" id="dX" aria-label="Schließen">×</button></div>
+  <div id="dTop"></div>
+  <div class="dbody">
+    <div>
+      <p class="lead" id="dD"></p>
+      <div class="act mact" id="dA"></div>
+      <div id="dL"></div>
+      <h3>Das kann die App</h3>
+      <ul class="feat" id="dF"></ul>
+      <div id="dC"></div>
+    </div>
+    <div class="side" id="dS"></div>
+  </div>
+  <div class="lb" id="lb" hidden><img id="lbI" alt=""><p id="lbC"></p><button class="xb" id="lbX" aria-label="Bild schließen">×</button><button class="gnav p" id="lbP" aria-label="Voriges Bild">‹</button><button class="gnav n" id="lbN" aria-label="Nächstes Bild">›</button></div>
+</dialog>
 
 <div class="prog" id="prog" aria-hidden="true"><i></i></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -273,6 +371,16 @@ let A=HL.apps.filter(a=>!a.off);
 let flt='all';
 const st={};
 const sortA=()=>A.sort((a,b)=>lastT(b)-lastT(a)||String(a.n).localeCompare(String(b.n),'de'));
+const repoUrl=a=>'https://github.com/'+HL.user+'/'+a.r;
+const isImg=u=>/^(img\/[a-z0-9-]+\.(webp|png|jpe?g|svg)|https:\/\/[^\s"'<>]+)$/.test(u||'');
+const pics=a=>(a.bilder||[]).filter(b=>Array.isArray(b)&&isImg(b[0]));
+const linksHtml=a=>(a.links||[]).filter(l=>okUrl(l[1])).map(l=>`<a href="${esc(l[1])}" class="${l[2]?'go':''}">${esc(l[0])}</a>`).join('');
+const badgeOf=a=>a.wip?'In Arbeit':a.fresh?'Neu auf GitHub':ago(a.seit)<14?'Neu':'';
+const cover=a=>{
+ const p=pics(a),lab=`Bilder und Details zu ${esc(a.n)}`;
+ if(!p.length)return `<button class="cov poster" type="button" aria-label="${lab}">${ico(a.i)}<span class="n">Details</span></button>`;
+ const [src,,tall]=p[0];
+ return `<button class="cov${tall?' tall':''}" type="button" aria-label="${lab}">${tall?`<img class="bg" src="${esc(src)}" alt="" loading="lazy" decoding="async">`:''}<img class="fg" src="${esc(src)}" alt="" loading="lazy" decoding="async"><span class="n">${p.length===1?'1 Bild':p.length+' Bilder'}</span></button>`};
 const card=a=>{
  const isNew=a.fresh||ago(a.seit)<14,lt=lastT(a),c=commits(a);
  const b=[];
@@ -281,12 +389,13 @@ const card=a=>{
  const demo=a.demo&&a.demo.length?`<button class="demo" id="demo-${esc(a.id)}" data-id="${esc(a.id)}" aria-label="Demo von ${esc(a.n)}, tippen für nächsten Schritt"><div class="row"><span class="dot"></span><span class="txt"></span></div><div class="meter"><i></i></div><small>Beispiel · Schritt <b class="st">1</b> von ${a.demo.length}</small></button>`:'';
  const n=work(a).length,lc0=lastC(a);
  const upd=lt?`Zuletzt geändert: <b>${esc(rel(lt))}</b>${lc0?' · '+esc(lc0.m):''}${n?' · insgesamt '+esc(nA(n)):''}`:'';
- return `<article class="app${a.wip?' wip':''}${a.fresh?' fresh':''}" id="app-${esc(a.id)}">
+ return `<article class="app${a.wip?' wip':''}${a.fresh?' fresh':''}" id="app-${esc(a.id)}" data-id="${esc(a.id)}">
+${cover(a)}
 <div class="top"><div class="ico">${ico(a.i)}</div><div><h3>${esc(a.n)}</h3><div class="plat">${esc(a.pl)}</div>${b.map(([k,t])=>`<div class="badge ${k}">${t}</div>`).join('')}</div></div>
 <p>${esc(a.d)}</p>
 ${a.f&&a.f.length?`<ul>${a.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
 ${demo}
-<div class="act">${(a.links||[]).filter(l=>okUrl(l[1])).map(l=>`<a href="${esc(l[1])}" class="${l[2]?'go':''}">${esc(l[0])}</a>`).join('')}</div>
+<div class="act">${linksHtml(a)}<button class="dbtn" type="button">Details</button></div>
 <div class="upd">${upd}</div>
 </article>`};
 const grid=$('grid'),chips=$('chips');
@@ -412,11 +521,108 @@ function renderTable(rows){
 
 function render(){renderCards();renderChart()}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.k;renderCards();try{localStorage.setItem('hl-f',flt)}catch(_){}});
-grid.addEventListener('click',e=>{const b=e.target.closest('.demo');if(!b)return;const id=b.dataset.id;st[id]=(st[id]??0)+1;show(id)});
+grid.addEventListener('click',e=>{
+ const b=e.target.closest('.demo');
+ if(b){const id=b.dataset.id;st[id]=(st[id]??0)+1;show(id);return}
+ if(e.target.closest('a'))return;
+ const c=e.target.closest('.app');if(c)openApp(c.dataset.id,true);
+});
 try{const s=localStorage.getItem('hl-f');if(F.some(f=>f[0]===s))flt=s}catch(_){}
 render();
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(renderChart,150)});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{A.forEach(a=>{if(a.demo){st[a.id]=(st[a.id]??0)+1;show(a.id)}})},2600)}
+
+/* ---------- Detailansicht ---------- */
+const dlg=$('det'),lb=$('lb');
+let cur=null,big=0,pushed=false,gi=0,sideKey='';
+const steps=a=>`<ol class="steps">${a.demo.map((s,k)=>`<li data-k="${k}" tabindex="0"><span class="dot" style="background:${C[s[0]]||C.c}"></span><span>${esc(s[1])}</span><span class="m"><i style="width:${+s[2]||0}%;background:${C[s[0]]||C.c}"></i></span></li>`).join('')}</ol>`;
+function mark(){if(!cur||!cur.demo||!cur.demo.length)return;const k=big%cur.demo.length;dlg.querySelectorAll('.steps li').forEach((li,i)=>li.classList.toggle('on',i===k))}
+function fill(a){
+ cur=a;big=0;gi=0;
+ $('dI').innerHTML=ico(a.i);$('dT').textContent=a.n;$('dP').textContent=a.pl||'';
+ const badge=badgeOf(a);$('dB').textContent=badge;$('dB').hidden=!badge;
+ const p=pics(a),hasDemo=a.demo&&a.demo.length;
+ if(p.length){
+  const nt=p.filter(b=>b[2]).length,gc=nt===0?' wide':nt===p.length?' hoch':'';
+  $('dTop').innerHTML=`<div class="gal${gc}"><div class="gw"><div class="track" id="trk">${p.map(([src,cap,tall],i)=>`<figure class="sl"><button class="zoom" type="button" data-i="${i}" aria-label="Bild ${i+1} von ${p.length} groß ansehen: ${esc(cap)}">${tall?`<img class="bg" src="${esc(src)}" alt="" decoding="async">`:''}<img class="fg" src="${esc(src)}" alt="${esc(cap)}" decoding="async"></button><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>${p.length>1?`<button class="gnav p" type="button" data-d="-1" aria-label="Voriges Bild">‹</button><button class="gnav n" type="button" data-d="1" aria-label="Nächstes Bild">›</button>`:''}</div>${p.length>1?`<div class="pips">${p.map((_,i)=>`<button type="button" data-g="${i}" aria-label="Bild ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</div>`;
+  const trk=$('trk');let raf=0;
+  trk.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{gi=Math.round(trk.scrollLeft/Math.max(1,trk.clientWidth));dlg.querySelectorAll('.pips button').forEach((b,i)=>b.setAttribute('aria-current',i===gi))})},{passive:true});
+ }else{
+  const phone=(a.p||[]).length===1&&a.p[0]==='android';
+  $('dTop').innerHTML=`<div class="stage poster"><div class="mock ${phone?'ph':'win'}"><div class="mh"><span class="ico">${ico(a.i)}</span><b>${esc(a.n)}</b><i>Beispielansicht</i></div>${hasDemo?steps(a):`<p style="padding:16px;margin:0">${esc(a.d)}</p>`}</div></div>`;
+ }
+ $('dD').textContent=a.d||'';
+ $('dL').innerHTML=a.x?`<p>${esc(a.x)}</p>`:'';
+ const f=(a.f||[]).map(x=>`<li>${esc(x)}</li>`).concat((a.mehr||[]).map(x=>`<li class="x">${esc(x)}</li>`));
+ $('dF').innerHTML=f.join('')||`<li>${esc(a.d)}</li>`;
+ fillSide(a);
+ mark();
+}
+function fillSide(a){
+ const p=pics(a),hasDemo=a.demo&&a.demo.length,lt=lastT(a),n=work(a).length;
+ sideKey=JSON.stringify([a.links,lt,n]);
+ $('dA').innerHTML=linksHtml(a);
+ const facts=[['Plattform',esc(a.pl)],lt?['Zuletzt geändert',esc(rel(lt))]:null,n?['Änderungen',esc(n.toLocaleString('de-DE'))]:null,a.seit?['Im Showcase seit',fmt(a.seit)]:null,['Quellcode',`<a href="${esc(repoUrl(a))}">${esc(a.r)} auf GitHub</a>`]].filter(Boolean);
+ $('dS').innerHTML=(p.length&&hasDemo?`<div class="scr"><b>Beispiel-Ablauf</b>${steps(a)}</div>`:'')+
+  `<div class="act">${linksHtml(a)}</div>`+
+  `<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`+
+  (p.length?`<p class="hint">Bildschirmfotos mit Beispieldaten. Antippen vergrößert.</p>`:'');
+ const cs=work(a).slice(0,4);
+ $('dC').innerHTML=cs.length?`<h3>Zuletzt geändert</h3><ul class="dlog">${cs.map(c=>`<li><time datetime="${new Date(c.t).toISOString()}">${esc(rel(c.t))}</time><span>${esc(c.m)}</span></li>`).join('')}</ul>`:'';
+}
+function findApp(id){return A.find(x=>x.id===id)||HL.apps.find(x=>x.id===id&&!x.off)}
+function openApp(id,push){
+ const a=findApp(id);if(!a)return;
+ fill(a);
+ if(!dlg.open){try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}document.body.classList.add('lock')}
+ dlg.scrollTop=0;
+ if(push&&location.hash!=='#app/'+id){try{history.pushState({app:id},'','#app/'+id);pushed=true}catch(_){}}
+}
+// Nach dem Live-Abgleich: offene Detailansicht aktuell halten, Deep-Link auf neue Karten öffnen
+function syncDetail(){
+ if(cur){const a=findApp(cur.id);if(!a){dlg.close();return}if(a!==cur){cur=a}const k=JSON.stringify([a.links,lastT(a),work(a).length]);if(k!==sideKey){fillSide(a);mark()}}
+ else if(fromHash())openApp(fromHash(),false);
+}
+function closeLb(){lb.hidden=true}
+function openLb(i){const p=pics(cur);if(!p.length)return;gi=(i+p.length)%p.length;$('lbI').src=p[gi][0];$('lbI').alt=p[gi][1];$('lbC').textContent=p[gi][1]+(p.length>1?` · ${gi+1} von ${p.length}`:'');$('lbP').hidden=$('lbN').hidden=p.length<2;lb.hidden=false;$('lbX').focus()}
+function goG(i){const trk=$('trk');if(!trk)return;const n=pics(cur).length;gi=(i+n)%n;trk.scrollTo({left:gi*trk.clientWidth,behavior:'smooth'})}
+dlg.addEventListener('click',e=>{
+ if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();return}
+ const z=e.target.closest('.zoom');if(z){openLb(+z.dataset.i);return}
+ const g=e.target.closest('.gnav');if(g&&!lb.contains(g)){goG(gi+(+g.dataset.d));return}
+ const pip=e.target.closest('.pips button');if(pip){goG(+pip.dataset.g);return}
+ const li=e.target.closest('.steps li');if(li){big=+li.dataset.k;mark()}
+});
+dlg.addEventListener('keydown',e=>{
+ const li=e.target.closest&&e.target.closest('.steps li');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();big=+li.dataset.k;mark()}
+ if(!lb.hidden&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){openLb(gi+(e.key==='ArrowRight'?1:-1))}
+});
+$('dX').addEventListener('click',()=>dlg.close());
+$('lbX').addEventListener('click',e=>{e.stopPropagation();closeLb()});
+$('lbP').addEventListener('click',e=>{e.stopPropagation();openLb(gi-1)});
+$('lbN').addEventListener('click',e=>{e.stopPropagation();openLb(gi+1)});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbI')closeLb()});
+dlg.addEventListener('cancel',e=>{if(!lb.hidden){e.preventDefault();closeLb()}});
+dlg.addEventListener('close',()=>{
+ document.body.classList.remove('lock');closeLb();cur=null;
+ if(/^#app\//.test(location.hash)){if(pushed){pushed=false;history.back()}else{try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}}
+});
+const fromHash=()=>{const m=location.hash.match(/^#app\/([a-z0-9-]+)$/);return m?m[1]:null};
+window.addEventListener('popstate',()=>{const id=fromHash();if(id)openApp(id,false);else if(dlg.open){pushed=false;dlg.close()}});
+if(fromHash())openApp(fromHash(),false);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{if(dlg.open&&cur&&cur.demo){big++;mark()}},2600)}
+// Website des Repos, wenn GitHub Pages an ist: wird Hauptknopf „Öffnen“ (Download-Knöpfe bleiben vorne)
+const site=x=>x.has_pages?(okUrl(x.homepage)?x.homepage:`https://${lc(HL.user)}.github.io/${x.name}/`):'';
+const host=u=>{try{const l=new URL(u);return (l.host+l.pathname).replace(/\/+$/,'').toLowerCase()}catch(_){return ''}};
+const isRepo=u=>/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/i.test(u||'');
+function addSite(a,x){
+ const s=site(x);if(!s)return;
+ const L=(a.links||[]).slice();
+ if(L.some(l=>host(l[1])===host(s)))return;
+ const main=L.find(l=>l[2]);
+ if(!main||isRepo(main[1]))a.links=[['Öffnen',s,1]].concat(L.filter(l=>l!==main&&!isRepo(l[1])),[['Code',x.html_url||repoUrl(a)]]);
+ else{L.splice(L.indexOf(main)+1,0,['Öffnen',s]);a.links=L}
+}
 
 /* ---------- Live-Abgleich mit GitHub ---------- */
 const LV={st:'idle',last:0,next:0,limit:0,found:[],showFound:0,first:true};
@@ -446,9 +652,9 @@ async function check(){
   const ig=ign(),pub=j.filter(x=>!x.private&&!x.fork&&!x.archived&&!ig.has(lc(x.name)));
   const map=new Map(pub.map(x=>[lc(x.name),x]));
   A=HL.apps.filter(a=>map.has(lc(a.r)));
-  A.forEach(a=>{const x=map.get(lc(a.r));if(x.pushed_at){a.pt=Date.parse(x.pushed_at);a.u=x.pushed_at.slice(0,10)}});
+  A.forEach(a=>{const x=map.get(lc(a.r));if(x.pushed_at){a.pt=Date.parse(x.pushed_at);a.u=x.pushed_at.slice(0,10)}addSite(a,x)});
   const known=new Set(HL.apps.map(a=>lc(a.r)));
-  const extra=pub.filter(x=>!known.has(lc(x.name))).map(x=>({id:'gh-'+lc(x.name).replace(/[^a-z0-9]+/g,'-'),r:x.name,n:nice(x.name),i:'repo',p:[],pl:x.language?x.language+' · GitHub':'GitHub',d:x.description||'Neues Projekt. Beschreibung, Logo und Demo folgen beim nächsten Abgleich.',f:[],links:[['Ansehen',x.html_url,1]],u:(x.pushed_at||'').slice(0,10),pt:Date.parse(x.pushed_at||0),fresh:1}));
+  const extra=pub.filter(x=>!known.has(lc(x.name))).map(x=>{const a={id:'gh-'+lc(x.name).replace(/[^a-z0-9]+/g,'-'),r:x.name,n:nice(x.name),i:'repo',p:[],pl:x.language?x.language+' · GitHub':'GitHub',d:x.description||'Neues Projekt. Beschreibung, Logo und Demo folgen beim nächsten Abgleich.',f:[],links:[['Ansehen',x.html_url,1]],u:(x.pushed_at||'').slice(0,10),pt:Date.parse(x.pushed_at||0),fresh:1};addSite(a,x);return a});
   A=extra.concat(A);
   // Neue Commits nur für Repos holen, die seit dem letzten bekannten Commit gepusht wurden (schont das GitHub-Limit)
   for(const a of A){
@@ -472,6 +678,7 @@ async function check(){
  }
  LV.first=false;
  render();
+ syncDetail();
  if(found.length)announce(found);
  ui();
 }

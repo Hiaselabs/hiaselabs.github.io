@@ -14,7 +14,7 @@ function load(file = FILE) {
   return { HL: ctx.window.HL, head };
 }
 
-const ORDER = ['id', 'r', 'n', 'i', 'p', 'pl', 'd', 'f', 'demo', 'links', 'u', 'seit', 'wip', 'off'];
+const ORDER = ['id', 'r', 'n', 'i', 'p', 'pl', 'd', 'f', 'demo', 'links', 'x', 'mehr', 'bilder', 'u', 'seit', 'wip', 'off'];
 function sortKeys(a) {
   const o = {};
   for (const k of ORDER) if (a[k] !== undefined) o[k] = a[k];

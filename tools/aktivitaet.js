@@ -64,7 +64,11 @@ const head = `/* Hiaselabs Showcase: Änderungsverlauf für die Aktivitätsgrafi
 const body = 'window.HLA={\nstand:' + JSON.stringify(now) + ',\nrepos:{\n' +
   Object.entries(repos).map(([k, v]) => JSON.stringify(k) + ':[\n' + v.map(x => JSON.stringify(x)).join(',\n') + ']').join(',\n') +
   '\n}};\n';
-fs.writeFileSync(OUT, head + body, 'utf8');
+// Nur schreiben, wenn sich am Verlauf etwas geändert hat (sonst gäbe es jeden Tag einen leeren Commit)
+const strip = t => t.replace(/^stand:.*$/m, '');
+const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+const changed = strip(old) !== strip(head + body);
+if (changed) fs.writeFileSync(OUT, head + body, 'utf8');
 const n = Object.values(repos).reduce((s, v) => s + v.length, 0);
-console.log(JSON.stringify({ stand: now, repos: Object.keys(repos).length, commits: n, fehler }, null, 1));
+console.log(JSON.stringify({ geaendert: changed, stand: changed ? now : (old.match(/^stand:"([^"]*)"/m) || [])[1], repos: Object.keys(repos).length, commits: n, fehler }, null, 1));
 if (fehler.length && !Object.keys(repos).length) process.exit(1);

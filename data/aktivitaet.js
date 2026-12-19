@@ -2,35 +2,12 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-18T08:36Z",
+stand:"2026-12-19T04:38Z",
 repos:{
 "wissensgrenze":[
+["2026-12-18T10:34:44+01:00","Wissensgrenze: Blindspots, Beispiele aus der Geschichte und Bereich „Eigene Funde“",0,"d6809dd"],
+["2026-12-18T10:05:53+01:00","Wissensgrenze Version 4: Ansicht „Angreifen“ mit Kosten je Frage und Untertab Zukunftstechnologien",0,"2fcc39d"],
 ["2026-12-17T22:52:20+01:00","Wissensgrenze Version 2: 93 offene Fragen, Verlauf seit 1900, Neu-Tab, Simulationen",0,"9e54c57"]],
-"versandzentrale":[
-["2026-12-18T00:04:21+01:00","0.2.4 · Neues Logo",1,"df37a74"],
-["2026-12-12T21:34:00+01:00","0.2.4 · Neues Logo (README und Browser-Tab)",0,"95a761a"],
-["2026-12-11T11:53:50+01:00","0.2.3 · Bestätigungsdialoge wirkten nicht (u. a. Tagesabschluss) (#4)",0,"e1223cb"],
-["2026-12-11T11:21:59+01:00","0.2.2 · DPD-Routing robust, Route testen zeigt Programmstand (#3)",0,"34b5c95"],
-["2026-12-11T10:53:22+01:00","0.2.1 · ZPL-Vorschau: DataMatrix, keine leere 2. Seite, ^DF/^XF",1,"14ef97f"],
-["2026-12-11T10:51:46+01:00","0.2.1: ZPL-Vorschau – DataMatrix echt gezeichnet, keine leere 2. Seite, ^DF/^XF-Formate, Bitmap-Schriften, …",0,"dd6253d"],
-["2026-12-11T10:43:59+01:00","Version 0.2.0: Changelog, zentrale Versionsnummer; DPD GeoRouting nutzt die PLZ immer",0,"3afe0a2"],
-["2026-12-11T10:28:23+01:00","DPD GeoRouting: 4-stellige Servicecodes (0101), eigene BU des Versanddepots zuerst, RDEPOT als DepotStr",0,"bb43306"],
-["2026-12-11T10:24:22+01:00","KI-Zugang über MCP mit eigenen Zugängen, Rechten und Anleitung zur Erreichbarkeit",0,"16e7b63"],
-["2026-12-10T10:34:25+01:00","DPD GeoRouting: „Route testen“ zur Fehlersuche, tolerantere Servicecode-Listen",0,"16deae5"],
-["2026-12-10T10:14:55+01:00","DPD GeoRouting-Format (customerfile mit #DEF:GEOROUTING) importieren und routen",0,"9855585"],
-["2026-12-10T10:03:54+01:00","DPD-Routendatenbank aus customerfile (alle Tabellen in einer Datei), Pflichtfelder bei Frachtführer-Konten",0,"9c345aa"],
-["2026-12-10T09:36:19+01:00","Einrichtungsassistent, Hilfe & Doku, Auftragsabruf beim Scannen, Testdrucker, DPD-Konto, Status-Speicherung",0,"0bf46c0"],
-["2026-12-10T09:09:06+01:00","npm run reset-admin: Administrator-Passwort zurücksetzen",0,"4b889bc"],
-["2026-12-09T16:59:41+01:00","Windows: bei belegtem/reserviertem Port automatisch ausweichen, start-windows.cmd, Anleitung",0,"d756273"],
-["2026-12-09T16:22:47+01:00","DPD-Routendatenbank automatisch aktualisieren, Packstation/Filiale/PaketShop erkennen",0,"5f0cb68"],
-["2026-12-09T14:26:55+01:00","Doku: Preislisten, SFTP-Übertragung, Warnungen, CSV-Spalten; Beträge mit bis zu 4 Nachkommastellen",0,"2c21d09"],
-["2026-12-09T14:25:45+01:00","Preislisten im FCC, SFTP-Übertragung mit Verbindungstest, Warnungen, Stapeldruck-Hilfe",0,"99851a0"],
-["2026-12-09T11:31:24+01:00","Handytaugliche Oberfläche und Klick-Demo ohne Server",0,"48f3fd0"],
-["2026-12-09T11:15:34+01:00","DPD-Etikett nach GeoLabel-Zonen neu gesetzt",0,"577fdd2"],
-["2026-12-08T21:31:03+01:00","POD, FCC und Labeldruck-Schnittstellen (REST, CSV, Hotfolder, Datenbank)",0,"447830c"],
-["2026-12-08T21:08:58+01:00","DPD online/offline, DHL-Offline-Schalter, Notbetrieb, Waagen (COM über Druckagent, TCP)",0,"b92dd18"],
-["2026-12-08T20:14:15+01:00","Oberfläche, Druckagent, Tests und Dokumentation",0,"d166390"],
-["2026-12-08T19:52:58+01:00","Backend: Server, Datenbank, Auth, Logging, DHL- und GLS-Anbindung, Druck, Tagesabschluss, Verladung, Statistik",0,"95896ef"]],
 "Narrhalla-Player":[
 ["2026-12-18T00:04:15+01:00","Neues Logo",1,"c219eb5"],
 ["2026-12-18T00:04:09+01:00","Narrhalla Player: Musik-Player für Training und Auftritt",1,"93c2b87"],
@@ -91,6 +68,7 @@ repos:{
 ["2026-11-28T21:09:14+00:00","Beamt:innen, Selbstständige und Checkliste aller Formulare",0,"b18f2b6"],
 ["2026-11-28T20:58:43+00:00","Familien-Formularhelfer: Offline-Web-App für Anträge rund um die Geburt",0,"9ae81ed"]],
 "ki-launcher":[
+["2026-12-18T23:44:46+01:00","1.2: kleine Modelle fürs Handy, RAM-Rechnung für Android, sichere Kopplung, Offline-Modus, neuer Name Hiase…",0,"a5c54a6"],
 ["2026-12-17T17:34:22+01:00","Offline-Wikipedia: Paketwahl mit Speicheranzeige, Download mit Fortsetzen, kiwix-serve, Nachschlagen im Chat",0,"e24d17d"],
 ["2026-12-17T17:22:57+01:00","Merge: Neues Logo (#1)",1,"7ca73eb"],
 ["2026-12-14T23:26:02+01:00","Workflow: leere Release-Beschreibung ausfüllen",0,"1a4b03b"],
@@ -103,6 +81,8 @@ repos:{
 ["2026-12-12T21:34:10+01:00","Neues Logo (logo.svg und README-Kopf)",0,"9a33462"],
 ["2026-12-09T14:35:53+01:00","Launcher für lokale KI: PowerShell-Skript und Windows-Programm",0,"2847348"]],
 "RAM-usage-task-manager":[
+["2026-12-18T11:42:16+00:00","README: download link at the repository's new home",0,"e7570cb"],
+["2026-12-18T11:31:29+00:00","Fix scrolling on the overview and all other pages",0,"9cbd915"],
 ["2026-12-18T00:04:18+01:00","Neues Logo",1,"fe184b2"],
 ["2026-12-12T21:34:03+01:00","Neues Logo (logo.svg und README-Kopf)",0,"68cac0a"],
 ["2026-12-08T15:28:36+00:00","Fix page totals, vendor matching and overview polish",0,"6b4c63b"],

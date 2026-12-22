@@ -2,8 +2,12 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-22T08:01Z",
+stand:"2026-12-22T11:22Z",
 repos:{
+"frontierwatch":[
+["2026-12-22T12:20:43+01:00","FrontierWatch: Stand 22.12.2026 mit Claude Opus 5.6",0,"b977133"],
+["2026-12-21T14:23:58+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"a188651"],
+["2026-12-17T23:56:52+01:00","FrontierWatch: KI-Lagebild mit Score-Skala in Berufsstufen",0,"8202813"]],
 "ladebuch":[
 ["2026-12-21T14:23:50+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"f79e68b"],
 ["2026-12-21T13:23:55+01:00","Workflow: Kurzbeschreibung",0,"d43f476"],

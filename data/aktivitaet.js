@@ -2,13 +2,25 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-19T04:38Z",
+stand:"2026-12-22T08:01Z",
 repos:{
+"ladebuch":[
+["2026-12-21T14:23:50+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"f79e68b"],
+["2026-12-21T13:23:55+01:00","Workflow: Kurzbeschreibung",0,"d43f476"],
+["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
+["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2026-12-22T09:00:20+01:00","FrontierWatch direkt in der Seite, Stand 22.12. mit Claude Opus 5.6; Wissensgrenze Version 5",0,"0d8cbd3"],
+["2026-12-21T17:06:59+01:00","Seite wiederhergestellt und in Grenzjäger umbenannt, neues Logo",0,"83a3675"],
+["2026-12-21T17:06:19+01:00","Neuer Name: Grenzjäger (Wissensgrenze + KI-Lagebild), neues Logo",0,"b8d7612"],
+["2026-12-21T16:17:13+01:00","KI-Lagebild als eigene Ansicht eingebaut (FrontierWatch und Wissensgrenze zusammengelegt)",0,"43a3d4b"],
+["2026-12-21T14:24:00+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"8d43752"],
 ["2026-12-18T10:34:44+01:00","Wissensgrenze: Blindspots, Beispiele aus der Geschichte und Bereich „Eigene Funde“",0,"d6809dd"],
 ["2026-12-18T10:05:53+01:00","Wissensgrenze Version 4: Ansicht „Angreifen“ mit Kosten je Frage und Untertab Zukunftstechnologien",0,"2fcc39d"],
 ["2026-12-17T22:52:20+01:00","Wissensgrenze Version 2: 93 offene Fragen, Verlauf seit 1900, Neu-Tab, Simulationen",0,"9e54c57"]],
 "Narrhalla-Player":[
+["2026-12-21T17:05:52+01:00","Sicherheit: neuer Signaturschlüssel, nicht mehr im Repo (#3)",0,"71fdc22"],
+["2026-12-21T16:15:28+01:00","README: Links auf Hiaselabs umgestellt (alte Adresse nach Umbenennung)",0,"51b4b4b"],
 ["2026-12-18T00:04:15+01:00","Neues Logo",1,"c219eb5"],
 ["2026-12-18T00:04:09+01:00","Narrhalla Player: Musik-Player für Training und Auftritt",1,"93c2b87"],
 ["2026-12-15T18:04:27+00:00","Use an always increasing Android versionCode",0,"d1a7fe6"],
@@ -56,6 +68,8 @@ repos:{
 ["2026-11-09T22:37:29+00:00","Add Narrhalla Player draft: playback, replay, waveform markers, color groups",0,"ae02c1e"],
 ["2026-11-09T22:37:29+00:00","Add Narrhalla Player draft: playback, replay, waveform markers, color groups",0,"ee927da"]],
 "familien-formularhelfer":[
+["2026-12-21T14:25:39+01:00","Dependabot: Updates gebündelt, Major-Sprünge von Hand",0,"5b98b57"],
+["2026-12-21T14:20:06+01:00","Sicherheit: Release-Action gepinnt, Herkunftsnachweis, Links auf Hiaselabs",0,"6bd03dd"],
 ["2026-11-29T07:51:05+00:00","Version 1.0.3: Apps neu bauen, diesmal mit signierter Android-APK",0,"4b3caa2"],
 ["2026-11-29T07:45:38+00:00","Apps-Workflow: Android-Bau robuster gegen Maven-Rate-Limits",0,"0413a52"],
 ["2026-11-29T07:41:30+00:00","Version 1.0.2: APK, schönere GitHub-Seite, Bildschirmfotos",0,"779e148"],
@@ -68,6 +82,9 @@ repos:{
 ["2026-11-28T21:09:14+00:00","Beamt:innen, Selbstständige und Checkliste aller Formulare",0,"b18f2b6"],
 ["2026-11-28T20:58:43+00:00","Familien-Formularhelfer: Offline-Web-App für Anträge rund um die Geburt",0,"9ae81ed"]],
 "ki-launcher":[
+["2026-12-21T17:05:26+01:00","Sicherheit: neuer Signaturschlüssel, nicht mehr im Repo (#2)",0,"7e8365a"],
+["2026-12-21T14:23:55+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"c24b950"],
+["2026-12-19T17:25:24+01:00","CI: Release lädt nur Programme hoch, Pages nur von main und nur wenn eingeschaltet, Statusbericht auch für …",0,"c16bdee"],
 ["2026-12-18T23:44:46+01:00","1.2: kleine Modelle fürs Handy, RAM-Rechnung für Android, sichere Kopplung, Offline-Modus, neuer Name Hiase…",0,"a5c54a6"],
 ["2026-12-17T17:34:22+01:00","Offline-Wikipedia: Paketwahl mit Speicheranzeige, Download mit Fortsetzen, kiwix-serve, Nachschlagen im Chat",0,"e24d17d"],
 ["2026-12-17T17:22:57+01:00","Merge: Neues Logo (#1)",1,"7ca73eb"],
@@ -81,6 +98,8 @@ repos:{
 ["2026-12-12T21:34:10+01:00","Neues Logo (logo.svg und README-Kopf)",0,"9a33462"],
 ["2026-12-09T14:35:53+01:00","Launcher für lokale KI: PowerShell-Skript und Windows-Programm",0,"2847348"]],
 "RAM-usage-task-manager":[
+["2026-12-21T14:25:43+01:00","Dependabot: Updates gebündelt, Major-Sprünge von Hand",0,"3426286"],
+["2026-12-21T14:20:46+01:00","Release nur von main, Prüfsumme und Herkunftsnachweis für die EXE",0,"376b67e"],
 ["2026-12-18T11:42:16+00:00","README: download link at the repository's new home",0,"e7570cb"],
 ["2026-12-18T11:31:29+00:00","Fix scrolling on the overview and all other pages",0,"9cbd915"],
 ["2026-12-18T00:04:18+01:00","Neues Logo",1,"fe184b2"],
@@ -92,6 +111,9 @@ repos:{
 ["2026-12-08T14:20:29+00:00","Explain where RAM usage comes from",0,"3967e6a"],
 ["2026-11-27T17:30:35+00:00","RamWächter: Windows tool that explains RAM usage",0,"168bde5"]],
 "kopier-check":[
+["2026-12-21T14:25:41+01:00","Dependabot: Updates gebündelt, Major-Sprünge von Hand",0,"f81fc78"],
+["2026-12-21T14:24:03+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"ebd49ad"],
+["2026-12-21T14:20:29+01:00","Datenschutz: echten Vornamen aus Demo und EXE-Metadaten entfernt, Prüfsumme und Herkunftsnachweis",0,"7ebf61f"],
 ["2026-12-18T00:04:26+01:00","Neues Logo",1,"964b96e"],
 ["2026-12-13T09:23:18+01:00","Hinweis auf Leerzeichen vor Zeilenumbruch, README und Testseite für v2",0,"290fc24"],
 ["2026-12-13T09:17:24+01:00","v2: Copy-Paste-Begleiter – Inhalt live, Strg+V erkennen, Warnung bei altem Inhalt",0,"84954c5"],
@@ -100,12 +122,16 @@ repos:{
 ["2026-12-12T21:18:44+01:00","v1.1: Ergebnis-Karte mit Ablauf, Tasten-Spur (nur RAM), farbiger Verlauf, Einstellungsmenü, Kompaktmodus",0,"a1b4f55"],
 ["2026-12-09T15:00:33+01:00","Kopier-Check: Sticky Note, die Strg+C sichtbar macht",0,"afce8d3"]],
 "Laermwaechter":[
+["2026-12-21T17:07:36+01:00","Build: eigener Ablauf je Zweig, Dependabot-Zweige bauen ohne Schlüssel nur zum Testen",0,"cbaa816"],
+["2026-12-21T17:05:21+01:00","Sicherheit: neuer Signaturschlüssel, nicht mehr im Repo (#2)",0,"171960c"],
+["2026-12-21T16:15:26+01:00","README: Links auf Hiaselabs umgestellt (alte Adresse nach Umbenennung)",0,"bad8033"],
 ["2026-12-18T00:04:06+01:00","Neues Logo",1,"a1eef04"],
 ["2026-12-12T21:34:06+01:00","Neues Logo (logo.svg und README-Kopf)",0,"82ff282"],
 ["2026-12-08T16:26:45+01:00","README: Download-Link auf das eigene Repo umstellen",0,"a9d23f0"],
 ["2026-11-24T21:29:35+00:00","Publish a signed APK under a fixed release download link",0,"ea37d2c"],
 ["2026-11-13T23:44:59+00:00","Add Lärmwächter, an Android app that warns about loud surroundings",0,"9dedfbf"]],
 "Carport-Planer":[
+["2026-12-21T14:23:53+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"5e9d0dd"],
 ["2026-12-18T00:04:00+01:00","Neues Logo",1,"0aa0320"],
 ["2026-12-12T21:34:12+01:00","Neues Logo (logo.svg und README-Kopf)",0,"081e0f8"],
 ["2026-11-24T21:34:07+00:00","Carport-Planer: Kragarm-Carport für zwei Autos ohne Stützen vorne",0,"7a75563"],
@@ -114,7 +140,5 @@ repos:{
 ["2026-11-18T14:53:50+00:00","Carport-Planer: Lage nach Skizze, Durchfahrt und Wendeplatz, Grundriss-Editor",0,"9f4524b"],
 ["2026-11-18T11:57:56+00:00","Carport-Planer: Grundriss aus Vogelperspektive, zweite Lage, Einparkspuren",0,"b7f8d79"],
 ["2026-11-17T15:31:43+00:00","Carport-Planer: Bach, Bestandspflaster, Umbau und Polestar 2",0,"470cf76"],
-["2026-11-17T13:43:32+00:00","Carport-Planer: 3D-Planung mit PV, Wallbox und Kostenschätzung",0,"5231da8"]],
-"frontierwatch":[
-["2026-12-17T23:56:52+01:00","FrontierWatch: KI-Lagebild mit Score-Skala in Berufsstufen",0,"8202813"]]
+["2026-11-17T13:43:32+00:00","Carport-Planer: 3D-Planung mit PV, Wallbox und Kostenschätzung",0,"5231da8"]]
 }};

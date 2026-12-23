@@ -2,18 +2,36 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-22T11:22Z",
+stand:"2026-12-23T04:40Z",
 repos:{
+"KlarTastatur":[
+["2026-12-22T22:07:38+01:00","Schlüsselpasswort gleich am Anfang prüfen [skip ci]",0,"1930d6d"],
+["2026-12-22T20:27:49+01:00","KlarTastatur",0,"ab0c6c1"]],
+"wetter-widget":[
+["2026-12-22T23:57:27+01:00","Merge remote-tracking branch 'origin/main' into pr1",1,"064027a"],
+["2026-12-22T22:13:22+01:00","Höchst- und Tiefstwert auch auf schmaleren Handys, neue Vorschaubilder",0,"cc313de"],
+["2026-12-22T22:11:34+01:00","Knopf etwas weiter in die Ecke",0,"62cc39f"],
+["2026-12-22T22:08:48+01:00","Refresh-Knopf, Anzeige alter Daten, Akku-Einstellung, kleiner Update-Hinweis",0,"3cc2525"],
+["2026-12-22T21:43:49+01:00","Merge branch 'main' into dep",1,"f8b1ee6"],
+["2026-12-22T21:41:57+01:00","Erste signierte APK bauen",0,"2060c06"],
+["2026-12-22T21:36:04+01:00","Schmale Handys: nichts mehr abgeschnitten, echte Vorschaubilder",0,"88976c1"],
+["2026-12-22T21:32:25+01:00","Tests: Ausnahmen deklarieren",0,"b7c733c"],
+["2026-12-22T20:31:01+00:00","Bump org.robolectric:robolectric",0,"5e5a4a9"],
+["2026-12-22T21:29:59+01:00","Wetter-Widget: drei Widgets, Einstellungen, Update in der App",0,"b0cb933"]],
 "frontierwatch":[
 ["2026-12-22T12:20:43+01:00","FrontierWatch: Stand 22.12.2026 mit Claude Opus 5.6",0,"b977133"],
 ["2026-12-21T14:23:58+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"a188651"],
 ["2026-12-17T23:56:52+01:00","FrontierWatch: KI-Lagebild mit Score-Skala in Berufsstufen",0,"8202813"]],
 "ladebuch":[
+["2026-12-22T21:58:51+01:00","Update-Prüfung akzeptiert nachweislich abgelöste Schlüssel",0,"71297e6"],
+["2026-12-22T13:37:00+01:00","Letzte Ladungen direkt oben beim Eintragen, Verlauf aufklappbar",0,"b754384"],
+["2026-12-22T12:18:28+01:00","Update direkt in der App mit Prüfung und Fehlerprotokoll",0,"18de3a9"],
 ["2026-12-21T14:23:50+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"f79e68b"],
 ["2026-12-21T13:23:55+01:00","Workflow: Kurzbeschreibung",0,"d43f476"],
 ["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
 ["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2026-12-22T12:15:06+01:00","FrontierWatch als eigenes Projekt vorbereitet",0,"8c96549"],
 ["2026-12-22T09:00:20+01:00","FrontierWatch direkt in der Seite, Stand 22.12. mit Claude Opus 5.6; Wissensgrenze Version 5",0,"0d8cbd3"],
 ["2026-12-21T17:06:59+01:00","Seite wiederhergestellt und in Grenzjäger umbenannt, neues Logo",0,"83a3675"],
 ["2026-12-21T17:06:19+01:00","Neuer Name: Grenzjäger (Wissensgrenze + KI-Lagebild), neues Logo",0,"b8d7612"],
@@ -23,6 +41,9 @@ repos:{
 ["2026-12-18T10:05:53+01:00","Wissensgrenze Version 4: Ansicht „Angreifen“ mit Kosten je Frage und Untertab Zukunftstechnologien",0,"2fcc39d"],
 ["2026-12-17T22:52:20+01:00","Wissensgrenze Version 2: 93 offene Fragen, Verlauf seit 1900, Neu-Tab, Simulationen",0,"9e54c57"]],
 "Narrhalla-Player":[
+["2026-12-22T20:35:12+01:00","Bump the alles group with 3 updates (#5)",0,"9f3804c"],
+["2026-12-22T20:32:17+01:00","Bump the alles group with 5 updates (#4)",0,"08d80b1"],
+["2026-12-22T17:17:05+01:00","Update in der App: neue Version anzeigen, prüfen und installieren, Releases mit Versionsnummer",0,"2195db5"],
 ["2026-12-21T17:05:52+01:00","Sicherheit: neuer Signaturschlüssel, nicht mehr im Repo (#3)",0,"71fdc22"],
 ["2026-12-21T16:15:28+01:00","README: Links auf Hiaselabs umgestellt (alte Adresse nach Umbenennung)",0,"51b4b4b"],
 ["2026-12-18T00:04:15+01:00","Neues Logo",1,"c219eb5"],
@@ -72,6 +93,9 @@ repos:{
 ["2026-11-09T22:37:29+00:00","Add Narrhalla Player draft: playback, replay, waveform markers, color groups",0,"ae02c1e"],
 ["2026-11-09T22:37:29+00:00","Add Narrhalla Player draft: playback, replay, waveform markers, color groups",0,"ee927da"]],
 "familien-formularhelfer":[
+["2026-12-22T21:21:30+01:00","Version 1.0.4: aktualisierte Bibliotheken (Electron 45.8, Capacitor 8.7)",0,"08a358b"],
+["2026-12-22T20:33:06+01:00","Bump the alles group across 1 directory with 2 updates (#15)",0,"ec54230"],
+["2026-12-22T20:32:16+01:00","Bump the alles group across 2 directories with 5 updates (#14)",0,"06cf74b"],
 ["2026-12-21T14:25:39+01:00","Dependabot: Updates gebündelt, Major-Sprünge von Hand",0,"5b98b57"],
 ["2026-12-21T14:20:06+01:00","Sicherheit: Release-Action gepinnt, Herkunftsnachweis, Links auf Hiaselabs",0,"6bd03dd"],
 ["2026-11-29T07:51:05+00:00","Version 1.0.3: Apps neu bauen, diesmal mit signierter Android-APK",0,"4b3caa2"],
@@ -86,6 +110,11 @@ repos:{
 ["2026-11-28T21:09:14+00:00","Beamt:innen, Selbstständige und Checkliste aller Formulare",0,"b18f2b6"],
 ["2026-11-28T20:58:43+00:00","Familien-Formularhelfer: Offline-Web-App für Anträge rund um die Geburt",0,"9ae81ed"]],
 "ki-launcher":[
+["2026-12-23T01:14:59+01:00","Modelle ohne Filter zur Auswahl, ab Werk ausgeblendet",1,"2a46e7b"],
+["2026-12-23T00:00:18+01:00","Modelle ohne Filter zur Auswahl, ab Werk ausgeblendet",0,"daf417d"],
+["2026-12-22T20:34:51+01:00","Bump com.android.application in /android in the alles group (#3)",0,"0df2c66"],
+["2026-12-22T20:32:16+01:00","Bump the alles group with 10 updates (#4)",0,"78f38a5"],
+["2026-12-22T17:17:07+01:00","Update in der App: neue Version anzeigen, prüfen und installieren, Releases mit Versionsnummer",0,"0a94571"],
 ["2026-12-21T17:05:26+01:00","Sicherheit: neuer Signaturschlüssel, nicht mehr im Repo (#2)",0,"7e8365a"],
 ["2026-12-21T14:23:55+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"c24b950"],
 ["2026-12-19T17:25:24+01:00","CI: Release lädt nur Programme hoch, Pages nur von main und nur wenn eingeschaltet, Statusbericht auch für …",0,"c16bdee"],
@@ -102,6 +131,7 @@ repos:{
 ["2026-12-12T21:34:10+01:00","Neues Logo (logo.svg und README-Kopf)",0,"9a33462"],
 ["2026-12-09T14:35:53+01:00","Launcher für lokale KI: PowerShell-Skript und Windows-Programm",0,"2847348"]],
 "RAM-usage-task-manager":[
+["2026-12-22T20:32:16+01:00","Bump the alles group with 4 updates (#11)",0,"3c6973b"],
 ["2026-12-21T14:25:43+01:00","Dependabot: Updates gebündelt, Major-Sprünge von Hand",0,"3426286"],
 ["2026-12-21T14:20:46+01:00","Release nur von main, Prüfsumme und Herkunftsnachweis für die EXE",0,"376b67e"],
 ["2026-12-18T11:42:16+00:00","README: download link at the repository's new home",0,"e7570cb"],
@@ -126,6 +156,10 @@ repos:{
 ["2026-12-12T21:18:44+01:00","v1.1: Ergebnis-Karte mit Ablauf, Tasten-Spur (nur RAM), farbiger Verlauf, Einstellungsmenü, Kompaktmodus",0,"a1b4f55"],
 ["2026-12-09T15:00:33+01:00","Kopier-Check: Sticky Note, die Strg+C sichtbar macht",0,"afce8d3"]],
 "Laermwaechter":[
+["2026-12-22T20:39:50+01:00","androidx.core zurück auf 1.16.0 (1.20 braucht compileSdk 37 und Android Gradle Plugin 9.1)",0,"0811747"],
+["2026-12-22T20:34:08+01:00","Bump the alles group with 4 updates (#4)",0,"5c05120"],
+["2026-12-22T20:32:16+01:00","Bump the alles group with 4 updates (#3)",0,"e16ea74"],
+["2026-12-22T17:17:00+01:00","Update in der App: neue Version anzeigen, prüfen und installieren, Releases mit Versionsnummer",0,"d417beb"],
 ["2026-12-21T17:07:36+01:00","Build: eigener Ablauf je Zweig, Dependabot-Zweige bauen ohne Schlüssel nur zum Testen",0,"cbaa816"],
 ["2026-12-21T17:05:21+01:00","Sicherheit: neuer Signaturschlüssel, nicht mehr im Repo (#2)",0,"171960c"],
 ["2026-12-21T16:15:26+01:00","README: Links auf Hiaselabs umgestellt (alte Adresse nach Umbenennung)",0,"bad8033"],

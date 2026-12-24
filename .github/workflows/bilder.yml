@@ -1,0 +1,54 @@
+name: App-Bilder
+
+# Rendert echte Bilder der Android-Apps ohne Handy (Robolectric) und legt sie als Artefakt "app-bilder" ab.
+# Holt nur die öffentlichen Repos, ändert dort nichts. Von Hand starten: Actions → App-Bilder → Run workflow.
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/bilder.yml', 'tools/bilder/**']
+
+permissions:
+  contents: read
+
+jobs:
+  bilder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: seite, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: Hiaselabs/KlarTastatur, path: klar, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: Hiaselabs/Laermwaechter, path: laerm, persist-credentials: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+
+      - name: KlarTastatur
+        if: always()
+        working-directory: klar
+        run: |
+          cp ../seite/tools/bilder/KlarBild.kt app/src/test/java/io/github/hiaselabs/tastatur/
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest --tests '*KlarBild' --no-daemon
+
+      - name: Lärmwächter
+        if: always()
+        working-directory: laerm
+        run: |
+          cp ../seite/tools/bilder/LaermBild.kt app/src/test/java/de/laermwaechter/
+          cat >> app/build.gradle.kts <<'G'
+
+          android { testOptions { unitTests.isIncludeAndroidResources = true } }
+          dependencies { testImplementation("org.robolectric:robolectric:4.14.1") }
+          G
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest --tests '*LaermBild' --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-bilder
+          path: |
+            klar/app/build/screenshots
+            laerm/app/build/screenshots

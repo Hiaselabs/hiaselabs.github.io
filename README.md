@@ -22,6 +22,7 @@ Die Showcase-Seite aller öffentlichen Hiaselabs-Apps: Titelbild, Logo im Glitch
 | `data/apps.js` | Alle Apps, eine pro Zeile. Der Kopfkommentar erklärt jedes Feld |
 | `data/aktivitaet.js` | Änderungsverlauf je Repo (Zeitpunkt, erste Zeile der Commit-Nachricht, Kurz-SHA), automatisch erzeugt |
 | `img/` | Bildschirmfotos für Titelbild und Detailansicht (WebP, mit Beispieldaten) |
+| `tools/bilder/` | Echte Aufnahmen der Android-Apps (Workflow „App-Bilder“) und `bauen.py`, das daraus die Bilder in `img/` macht |
 | `favicon.svg` | Das Glitch-HL-Logo |
 | `tools/sync.js` | Gleicht `data/apps.js` mit einer Repo-Liste ab: `node tools/sync.js repos.json` |
 | `tools/add.js` | Nimmt neue Apps auf oder ändert bestehende: `node tools/add.js neu.json` |

@@ -2,12 +2,15 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-23T04:40Z",
+stand:"2026-12-24T04:38Z",
 repos:{
 "KlarTastatur":[
 ["2026-12-22T22:07:38+01:00","Schlüsselpasswort gleich am Anfang prüfen [skip ci]",0,"1930d6d"],
 ["2026-12-22T20:27:49+01:00","KlarTastatur",0,"ab0c6c1"]],
 "wetter-widget":[
+["2026-12-23T10:05:47+01:00","Hohe Leiste wächst mit",0,"3683231"],
+["2026-12-23T10:04:06+01:00","Uhrzeit bei alten Daten passt auch bei großer Schrift",0,"986bce3"],
+["2026-12-23T10:01:19+01:00","Widgets wachsen mit, aktuelle Temperatur überall, Update über den Browser",0,"8f9473f"],
 ["2026-12-22T23:57:27+01:00","Merge remote-tracking branch 'origin/main' into pr1",1,"064027a"],
 ["2026-12-22T22:13:22+01:00","Höchst- und Tiefstwert auch auf schmaleren Handys, neue Vorschaubilder",0,"cc313de"],
 ["2026-12-22T22:11:34+01:00","Knopf etwas weiter in die Ecke",0,"62cc39f"],
@@ -110,6 +113,15 @@ repos:{
 ["2026-11-28T21:09:14+00:00","Beamt:innen, Selbstständige und Checkliste aller Formulare",0,"b18f2b6"],
 ["2026-11-28T20:58:43+00:00","Familien-Formularhelfer: Offline-Web-App für Anträge rund um die Geburt",0,"9ae81ed"]],
 "ki-launcher":[
+["2026-12-23T19:24:40+01:00","1.3: Android startet nach Hänger wieder, bessere Handy-Auswahl, neuer Chat, WLAN-Prüfung, Diagnose",1,"4d9a363"],
+["2026-12-23T19:24:40+01:00","Version 1.3",0,"d2f7ce3"],
+["2026-12-23T19:11:36+01:00","Ausweichport erkennen, Schlüssel aus Protokollen halten, Bericht aufgeräumt",0,"cc04dbf"],
+["2026-12-23T18:52:42+01:00","Farben auf älteren WebViews, Statusleiste; Android-Test stellt eingefrorenen Dienst nach",0,"d95dfa5"],
+["2026-12-23T18:41:39+01:00","Android-Test: Emulator findet sein Gerät",0,"4f8f31c"],
+["2026-12-23T18:31:48+01:00","1.3: Start nach Hänger, bessere Handy-Rechnung, neuer Chat, WLAN-Prüfung, Speicher und Diagnose; Android-Te…",0,"a8eb1eb"],
+["2026-12-23T09:52:28+01:00","Unzensiertes gpt-oss: Dateivariante eingetragen; Tests laufen jetzt vor jedem Release",0,"8ce596d"],
+["2026-12-23T09:50:37+01:00","Einfachere Oberfläche, Umschalter für unzensierte Modelle, viel mehr kleine Modelle",1,"6b9c799"],
+["2026-12-23T09:50:36+01:00","Einfachere Oberfläche mit vier Bereichen, Umschalter Normal/Unzensiert/Alle, 58 Modelle und Suche auf Huggi…",0,"d9f2d57"],
 ["2026-12-23T01:14:59+01:00","Modelle ohne Filter zur Auswahl, ab Werk ausgeblendet",1,"2a46e7b"],
 ["2026-12-23T00:00:18+01:00","Modelle ohne Filter zur Auswahl, ab Werk ausgeblendet",0,"daf417d"],
 ["2026-12-22T20:34:51+01:00","Bump com.android.application in /android in the alles group (#3)",0,"0df2c66"],

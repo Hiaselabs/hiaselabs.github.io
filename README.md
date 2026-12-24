@@ -30,3 +30,7 @@ Die Showcase-Seite aller öffentlichen Hiaselabs-Apps: Titelbild, Logo im Glitch
 | `tools/aktivitaet.js` | Erneuert den Änderungsverlauf aus schlanken Git-Klonen: `node tools/aktivitaet.js --dir /tmp/hl-akt` |
 
 Repos, die nicht auf die Seite sollen, stehen in `data/apps.js` unter `ignore`.
+
+## Lizenz
+
+Der Code steht unter der [MIT-Lizenz](LICENSE). Die Schriften in `fonts/` stehen unter der SIL Open Font License.

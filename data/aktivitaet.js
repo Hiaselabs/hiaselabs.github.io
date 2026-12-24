@@ -34,6 +34,13 @@ repos:{
 ["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
 ["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2026-12-24T20:23:54+01:00","Wissensgrenze Version 9: neuer Tab „Grenzen“, fünf weitere eigene Funde (Erdbeben, Monsterwellen, Sonnenzyk…",0,"046bba0"],
+["2026-12-24T19:41:40+01:00","Wissensgrenze Version 9: Nachtrag mit sechs eigenen Funden (Collatz, Ramsey, Mpemba, Hubble, gelernte Merkm…",0,"ac076d6"],
+["2026-12-24T19:28:44+01:00","Wissensgrenze Version 9: 3 neue Fragen, 35 Meldungen, 4 eigene Funde, neue Zukunftstechnologie CAR-T im Körper",0,"3b22970"],
+["2026-12-24T19:21:42+01:00","Vergleich der letzten Jahre: Stand 2025 je Frage, Abschnitt 2024/2025/2026, Ranglisten und Sortierung pro Jahr",0,"3a457cf"],
+["2026-12-24T19:20:44+01:00","FrontierWatch: Stand 24.12.2026",0,"d2c37ec"],
+["2026-12-24T19:19:52+01:00","Wissensgrenze Version 8: 6 neue Fragen, 23 neue Meldungen, 3 eigene Funde, neue Zukunftstechnologie superhe…",0,"67ef674"],
+["2026-12-24T10:56:49+01:00","Wissensgrenze Version 7: Versionen 6 und 7 aus dem Artefakt nachgetragen (10 neue Fragen)",0,"404d278"],
 ["2026-12-22T12:15:06+01:00","FrontierWatch als eigenes Projekt vorbereitet",0,"8c96549"],
 ["2026-12-22T09:00:20+01:00","FrontierWatch direkt in der Seite, Stand 22.12. mit Claude Opus 5.6; Wissensgrenze Version 5",0,"0d8cbd3"],
 ["2026-12-21T17:06:59+01:00","Seite wiederhergestellt und in Grenzjäger umbenannt, neues Logo",0,"83a3675"],
@@ -179,16 +186,5 @@ repos:{
 ["2026-12-12T21:34:06+01:00","Neues Logo (logo.svg und README-Kopf)",0,"82ff282"],
 ["2026-12-08T16:26:45+01:00","README: Download-Link auf das eigene Repo umstellen",0,"a9d23f0"],
 ["2026-11-24T21:29:35+00:00","Publish a signed APK under a fixed release download link",0,"ea37d2c"],
-["2026-11-13T23:44:59+00:00","Add Lärmwächter, an Android app that warns about loud surroundings",0,"9dedfbf"]],
-"Carport-Planer":[
-["2026-12-21T14:23:53+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"5e9d0dd"],
-["2026-12-18T00:04:00+01:00","Neues Logo",1,"0aa0320"],
-["2026-12-12T21:34:12+01:00","Neues Logo (logo.svg und README-Kopf)",0,"081e0f8"],
-["2026-11-24T21:34:07+00:00","Carport-Planer: Kragarm-Carport für zwei Autos ohne Stützen vorne",0,"7a75563"],
-["2026-11-19T23:53:19+00:00","Carport-Planer: graue Fläche am Tor schmal, Carport vom Tor weg",0,"09d81d9"],
-["2026-11-18T15:04:02+00:00","Carport-Planer: Tor in Linie mit dem Zaun, kein Zaun hinter dem Tor",0,"89badcf"],
-["2026-11-18T14:53:50+00:00","Carport-Planer: Lage nach Skizze, Durchfahrt und Wendeplatz, Grundriss-Editor",0,"9f4524b"],
-["2026-11-18T11:57:56+00:00","Carport-Planer: Grundriss aus Vogelperspektive, zweite Lage, Einparkspuren",0,"b7f8d79"],
-["2026-11-17T15:31:43+00:00","Carport-Planer: Bach, Bestandspflaster, Umbau und Polestar 2",0,"470cf76"],
-["2026-11-17T13:43:32+00:00","Carport-Planer: 3D-Planung mit PV, Wallbox und Kostenschätzung",0,"5231da8"]]
+["2026-11-13T23:44:59+00:00","Add Lärmwächter, an Android app that warns about loud surroundings",0,"9dedfbf"]]
 }};

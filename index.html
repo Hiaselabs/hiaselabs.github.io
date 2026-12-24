@@ -63,6 +63,27 @@ a{color:inherit}
 </header>
 
 <style>
+.ovs{border-bottom:1px solid var(--line)}
+.ovs h2{font-size:clamp(26px,3.4vw,36px)}
+.ovs .sub{color:var(--mute);margin:6px 0 20px}
+.ov{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 8px}
+.ov a{display:flex;flex-direction:column;align-items:center;gap:9px;padding:6px 2px;border-radius:16px;text-decoration:none;text-align:center;font-weight:600;font-size:14px;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
+.ov .li{position:relative;width:72px;height:72px;border-radius:18px;background:#0a0c11;border:1px solid #232836;display:grid;place-items:center;transition:border-color .2s,transform .2s}
+.ov .li svg{width:46px;height:46px}
+.ov a:hover .li{border-color:var(--cy);transform:translateY(-2px)}
+.ov a:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.ov .nw{position:absolute;top:-7px;right:-9px;background:#ff2e88;color:#0a0c11;font-size:12px;font-weight:700;line-height:1;padding:4px 7px;border-radius:10px}
+@media(min-width:721px){.ov{grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:24px 12px}.ov a{font-size:15px}.ov .li{width:84px;height:84px;border-radius:21px}.ov .li svg{width:54px;height:54px}}
+</style>
+<section class="band ovs" id="uebersicht" aria-labelledby="ovH">
+  <div class="wrap">
+    <h2 id="ovH">Alle Apps</h2>
+    <p class="sub">Tippe auf ein Logo, um die App zu öffnen.</p>
+    <ul class="ov" id="ov"></ul>
+  </div>
+</section>
+
+<style>
 .akt{border-bottom:1px solid var(--line);--h0:light-dark(#e6eaef,#1b2030);--h1:light-dark(#b9e7eb,#0e4a52);--h2:light-dark(#6ccbd4,#137a86);--h3:light-dark(#1d9fab,#1bb3c2);--h4:light-dark(#006a74,#22e3f0)}
 .akt h2{font-size:clamp(26px,3.4vw,36px)}
 .akt .sub{color:var(--mute);margin:6px 0 0}
@@ -398,9 +419,17 @@ ${demo}
 <div class="upd">${upd}</div>
 </article>`};
 const grid=$('grid'),chips=$('chips');
+// Logo-Übersicht ganz oben: immer alle Apps, unabhängig vom Filter
+let ovHtml='';
+function renderOv(){
+ const h=A.map(a=>`<li><a href="#app/${esc(a.id)}" data-id="${esc(a.id)}"><span class="li">${ico(a.i)}${a.fresh||ago(a.seit)<14?'<span class="nw">Neu</span>':''}</span><span>${esc(a.n)}</span></a></li>`).join('');
+ if(h!==ovHtml){ovHtml=h;$('ov').innerHTML=h}
+}
+$('ov').addEventListener('click',e=>{const l=e.target.closest('a');if(!l||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openApp(l.dataset.id,true)});
 function show(id){const a=A.find(x=>x.id===id),el=document.getElementById('demo-'+id);if(!a||!el)return;const k=(st[id]??0)%a.demo.length,[c,t,v]=a.demo[k];el.querySelector('.dot').style.background=C[c];el.querySelector('.txt').textContent=t;el.querySelector('.meter i').style.width=v+'%';el.querySelector('.meter i').style.background=C[c];el.querySelector('.st').textContent=k+1}
 function renderCards(){
  sortA();
+ renderOv();
  const used=F.filter(([k])=>k==='all'||A.some(a=>(a.p||[]).includes(k)));
  if(!used.some(f=>f[0]===flt))flt='all';
  chips.innerHTML=used.map(([k,l])=>`<button id="f-${k}" data-k="${k}" aria-pressed="${k===flt}">${l}</button>`).join('');

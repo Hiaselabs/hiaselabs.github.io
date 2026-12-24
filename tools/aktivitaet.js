@@ -30,7 +30,18 @@ function msgOf(subject, body) {
   return m.length > 110 ? m.slice(0, 107) + '…' : m;
 }
 
+// Bisheriger Verlauf: bleibt erhalten, wenn ein Repo gerade nicht erreichbar ist
+const alt = (() => {
+  try {
+    const ctx = { window: {} };
+    require('vm').runInNewContext(fs.readFileSync(OUT, 'utf8'), ctx);
+    return ctx.window.HLA.repos || {};
+  } catch (_) { return {}; }
+})();
+
 const repos = {};
+const behalten = [];
+let geholt = 0;
 const fehler = [];
 for (const a of HL.apps.filter(x => !x.off)) {
   const dest = path.join(DIR, a.r + '.git');
@@ -51,8 +62,10 @@ for (const a of HL.apps.filter(x => !x.off)) {
     }
     c.sort((x, y) => Date.parse(y[0]) - Date.parse(x[0]));
     repos[a.r] = c;
+    geholt++;
   } catch (e) {
     fehler.push(a.r + ': ' + String(e.stderr || e.message).split('\n')[0]);
+    if (alt[a.r]) { repos[a.r] = alt[a.r]; behalten.push(a.r); }
   }
 }
 
@@ -70,5 +83,5 @@ const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
 const changed = strip(old) !== strip(head + body);
 if (changed) fs.writeFileSync(OUT, head + body, 'utf8');
 const n = Object.values(repos).reduce((s, v) => s + v.length, 0);
-console.log(JSON.stringify({ geaendert: changed, stand: changed ? now : (old.match(/^stand:"([^"]*)"/m) || [])[1], repos: Object.keys(repos).length, commits: n, fehler }, null, 1));
-if (fehler.length && !Object.keys(repos).length) process.exit(1);
+console.log(JSON.stringify({ geaendert: changed, stand: changed ? now : (old.match(/^stand:"([^"]*)"/m) || [])[1], repos: Object.keys(repos).length, commits: n, behalten, fehler }, null, 1));
+if (fehler.length && !geholt) process.exit(1);

@@ -16,7 +16,7 @@ class KlarBild {
 
     @Test fun bairisch() {
         val h = KeyboardHarness()
-        h.type("griaß di i hob ")
+        h.type("i hob heid koa ")
         h.screenshot("bairisch")
         println("TEXT bairisch: " + h.edit.text)
     }

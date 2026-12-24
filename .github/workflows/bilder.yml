@@ -1,12 +1,12 @@
 name: App-Bilder
 
-# Rendert echte Bilder der Android-Apps ohne Handy (Robolectric) und legt sie als Artefakt "app-bilder" ab.
-# Holt nur die öffentlichen Repos, ändert dort nichts. Von Hand starten: Actions → App-Bilder → Run workflow.
+# Rendert echte Bilder der Android-Apps ohne Handy (Robolectric) und legt sie in tools/bilder/roh/ ab.
+# Daraus entstehen die Bilder in img/. Holt nur die öffentlichen App-Repos, ändert dort nichts. Von Hand starten: Actions → App-Bilder → Run workflow.
 
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/bilder.yml', 'tools/bilder/**']
+    paths: ['.github/workflows/bilder.yml', 'tools/bilder/*.kt']
 
 permissions:
   contents: read
@@ -15,13 +15,13 @@ jobs:
   bilder:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: seite, persist-credentials: false }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: Hiaselabs/KlarTastatur, path: klar, persist-credentials: false }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: Hiaselabs/Laermwaechter, path: laerm, persist-credentials: false }
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: '17' }
 
       - name: KlarTastatur
@@ -52,3 +52,23 @@ jobs:
           path: |
             klar/app/build/screenshots
             laerm/app/build/screenshots
+
+  # Eigener Job: Nur er darf schreiben, er führt keinen App-Code aus.
+  ablegen:
+    needs: bilder
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with: { name: app-bilder, path: /tmp/bilder }
+      - run: |
+          sudo apt-get install -y -q webp >/dev/null
+          mkdir -p tools/bilder/roh
+          find /tmp/bilder -name '*.png' | while read -r f; do cwebp -quiet -q 92 "$f" -o "tools/bilder/roh/$(basename "$f" .png).webp"; done
+          git add tools/bilder/roh
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Rohbilder aus den Apps erneuert"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

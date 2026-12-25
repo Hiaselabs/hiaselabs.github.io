@@ -2,7 +2,7 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-24T04:38Z",
+stand:"2026-12-25T04:38Z",
 repos:{
 "KlarTastatur":[
 ["2026-12-22T22:07:38+01:00","Schlüsselpasswort gleich am Anfang prüfen [skip ci]",0,"1930d6d"],
@@ -34,6 +34,10 @@ repos:{
 ["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
 ["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2026-12-25T03:48:03+01:00","Wissensgrenze Version 10: 5 neue Fragen, 9 Meldungen, 3 eigene Funde",0,"d707bd6"],
+["2026-12-25T00:18:12+01:00","Sicherheit: Browser lädt nur noch Eigenes und sendet nirgendwohin (Content Security Policy)",0,"59825be"],
+["2026-12-24T23:32:18+01:00","Prüfung: Weltkarte lokal statt von fremden Servern",0,"ec1ab89"],
+["2026-12-24T20:59:00+01:00","MIT-Lizenz ergänzt [skip ci] (#1)",0,"b972d16"],
 ["2026-12-24T20:23:54+01:00","Wissensgrenze Version 9: neuer Tab „Grenzen“, fünf weitere eigene Funde (Erdbeben, Monsterwellen, Sonnenzyk…",0,"046bba0"],
 ["2026-12-24T19:41:40+01:00","Wissensgrenze Version 9: Nachtrag mit sechs eigenen Funden (Collatz, Ramsey, Mpemba, Hubble, gelernte Merkm…",0,"ac076d6"],
 ["2026-12-24T19:28:44+01:00","Wissensgrenze Version 9: 3 neue Fragen, 35 Meldungen, 4 eigene Funde, neue Zukunftstechnologie CAR-T im Körper",0,"3b22970"],

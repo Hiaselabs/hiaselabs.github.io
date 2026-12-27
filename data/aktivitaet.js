@@ -2,7 +2,7 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-26T04:38Z",
+stand:"2026-12-27T04:38Z",
 repos:{
 "update-waechter":[
 ["2026-12-25T12:41:05+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"897328e"],
@@ -51,6 +51,7 @@ repos:{
 ["2026-12-22T20:31:01+00:00","Bump org.robolectric:robolectric",0,"5e5a4a9"],
 ["2026-12-22T21:29:59+01:00","Wetter-Widget: drei Widgets, Einstellungen, Update in der App",0,"b0cb933"]],
 "frontierwatch":[
+["2026-12-26T20:44:55+01:00","FrontierWatch: neue Ansichten Roboter, Autonomes Fahren, Drohnen, Medizin",0,"f55b6b0"],
 ["2026-12-25T00:18:09+01:00","Sicherheit: Browser lädt nur noch Eigenes und sendet nirgendwohin (Content Security Policy)",0,"c3265c2"],
 ["2026-12-24T23:32:16+01:00","Prüfung: Weltkarte lokal statt von fremden Servern",0,"a038e44"],
 ["2026-12-24T20:59:03+01:00","MIT-Lizenz ergänzt [skip ci] (#1)",0,"c878e9a"],
@@ -74,6 +75,8 @@ repos:{
 ["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
 ["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2026-12-27T04:59:35+01:00","Wissensgrenze Version 12: 7 neue Fragen, 34 Meldungen, 3 eigene Funde",0,"00ceb83"],
+["2026-12-26T20:44:57+01:00","FrontierWatch: neue Ansichten Roboter, Autonomes Fahren, Drohnen, Medizin",0,"a533e24"],
 ["2026-12-26T04:16:29+01:00","Wissensgrenze Version 11: 7 neue Fragen, 15 Meldungen, 3 eigene Funde",0,"648aaf4"],
 ["2026-12-25T03:48:03+01:00","Wissensgrenze Version 10: 5 neue Fragen, 9 Meldungen, 3 eigene Funde",0,"d707bd6"],
 ["2026-12-25T00:18:12+01:00","Sicherheit: Browser lädt nur noch Eigenes und sendet nirgendwohin (Content Security Policy)",0,"59825be"],

@@ -2,7 +2,7 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-27T04:38Z",
+stand:"2026-12-28T04:38Z",
 repos:{
 "update-waechter":[
 ["2026-12-25T12:41:05+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"897328e"],
@@ -18,6 +18,7 @@ repos:{
 ["2026-12-24T20:58:51+01:00","Kosten für Chips, Netzwerk und Rechenzentrum ergänzt, Lebensdauer der Chips wählbar",0,"6fc84c6"],
 ["2026-12-24T20:51:20+01:00","KI-Verbrauch: Rechner für Strom, Wasser und CO₂ mit Industriepreisen",0,"79307f6"]],
 "rentenrechner":[
+["2026-12-27T23:57:12+01:00","Echte Prognose der Lebenserwartung: ab heutigem Alter, mit sinkender Sterblichkeit, Rauchen und BMI",0,"523697e"],
 ["2026-12-25T00:18:15+01:00","Sicherheit: Browser lädt nur noch Eigenes und sendet nirgendwohin (Content Security Policy)",0,"083b34f"],
 ["2026-12-24T20:48:54+01:00","Monatsalter bei großer Schrift umbrechen",0,"8a4fda7"],
 ["2026-12-24T20:48:11+01:00","Neue Oberfläche: Kurven zum Ziehen, Lebenszeit, Experten-Bereich",0,"471d0b4"],
@@ -75,6 +76,7 @@ repos:{
 ["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
 ["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2026-12-28T04:14:04+01:00","Wissensgrenze Version 13: 7 neue Fragen, 25 Meldungen, 3 eigene Funde",0,"1774532"],
 ["2026-12-27T04:59:35+01:00","Wissensgrenze Version 12: 7 neue Fragen, 34 Meldungen, 3 eigene Funde",0,"00ceb83"],
 ["2026-12-26T20:44:57+01:00","FrontierWatch: neue Ansichten Roboter, Autonomes Fahren, Drohnen, Medizin",0,"a533e24"],
 ["2026-12-26T04:16:29+01:00","Wissensgrenze Version 11: 7 neue Fragen, 15 Meldungen, 3 eigene Funde",0,"648aaf4"],

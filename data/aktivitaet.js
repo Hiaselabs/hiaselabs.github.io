@@ -2,7 +2,7 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-28T04:38Z",
+stand:"2026-12-29T04:37Z",
 repos:{
 "update-waechter":[
 ["2026-12-25T12:41:05+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"897328e"],
@@ -52,6 +52,9 @@ repos:{
 ["2026-12-22T20:31:01+00:00","Bump org.robolectric:robolectric",0,"5e5a4a9"],
 ["2026-12-22T21:29:59+01:00","Wetter-Widget: drei Widgets, Einstellungen, Update in der App",0,"b0cb933"]],
 "frontierwatch":[
+["2026-12-28T17:49:12+01:00","FrontierWatch: neue Ansicht „Eine Sekunde KI“ (Schätzfrage mit 3D-Animation)",0,"2ae44a4"],
+["2026-12-28T05:52:02+00:00","modelle.json aus index.html erneuert",0,"9976922"],
+["2026-12-28T06:51:47+01:00","FrontierWatch: Stand 28.12.2026",0,"75ef550"],
 ["2026-12-26T20:44:55+01:00","FrontierWatch: neue Ansichten Roboter, Autonomes Fahren, Drohnen, Medizin",0,"f55b6b0"],
 ["2026-12-25T00:18:09+01:00","Sicherheit: Browser lädt nur noch Eigenes und sendet nirgendwohin (Content Security Policy)",0,"c3265c2"],
 ["2026-12-24T23:32:16+01:00","Prüfung: Weltkarte lokal statt von fremden Servern",0,"a038e44"],
@@ -76,6 +79,9 @@ repos:{
 ["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
 ["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2026-12-29T03:58:59+01:00","Wissensgrenze Version 14: 7 neue Fragen, 29 Meldungen, 3 eigene Funde",0,"65e44c9"],
+["2026-12-28T17:49:14+01:00","FrontierWatch: neue Ansicht „Eine Sekunde KI“ (Schätzfrage mit 3D-Animation)",0,"80fc7f8"],
+["2026-12-28T06:51:45+01:00","FrontierWatch: Stand 28.12.2026",0,"3b9befd"],
 ["2026-12-28T04:14:04+01:00","Wissensgrenze Version 13: 7 neue Fragen, 25 Meldungen, 3 eigene Funde",0,"1774532"],
 ["2026-12-27T04:59:35+01:00","Wissensgrenze Version 12: 7 neue Fragen, 34 Meldungen, 3 eigene Funde",0,"00ceb83"],
 ["2026-12-26T20:44:57+01:00","FrontierWatch: neue Ansichten Roboter, Autonomes Fahren, Drohnen, Medizin",0,"a533e24"],

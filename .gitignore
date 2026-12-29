@@ -1,0 +1,15 @@
+# Schlüssel und Passwörter nie einchecken
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+local.properties
+keystore.properties
+
+.DS_Store
+node_modules/

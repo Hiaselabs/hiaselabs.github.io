@@ -2,7 +2,7 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-29T04:37Z",
+stand:"2026-12-30T10:30Z",
 repos:{
 "update-waechter":[
 ["2026-12-25T12:41:05+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"897328e"],
@@ -24,6 +24,10 @@ repos:{
 ["2026-12-24T20:48:11+01:00","Neue Oberfläche: Kurven zum Ziehen, Lebenszeit, Experten-Bereich",0,"471d0b4"],
 ["2026-12-24T20:33:36+01:00","Rentenrechner: Helfer, Szenarien, Beispieldateien",0,"69e08ed"]],
 "KlarTastatur":[
+["2026-12-29T22:36:28+01:00","Schalter für nicht jugendfreie GIFs, 3 Zeilen zuletzt verwendete Emojis (einstellbar)",0,"6530355"],
+["2026-12-29T20:09:57+01:00","GIFs größer und zuverlässiger, ⚡ Online beim Sprechen, Autokorrektur in Stufen (#4)",0,"f34d467"],
+["2026-12-29T14:25:31+01:00","Emoji-Suche, GIFs ohne Konto, Codes aus SMS, Datenschutzhinweise (#3)",0,"30bd730"],
+["2026-12-29T13:59:14+01:00","Gradle nur mit passender Prüfsumme, Rat zum Deinstallieren erst nach echter Prüfung",0,"f1bc0e2"],
 ["2026-12-25T12:40:57+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"d3365b2"],
 ["2026-12-25T00:16:43+01:00","Bauen und Signieren getrennt, nur noch mit dem bekannten Schlüssel veröffentlichen",0,"0e9a3c1"],
 ["2026-12-25T00:14:51+01:00","Sicherheit: Zugangsschlüssel im Android Keystore, alles Persönliche auf einmal löschen, gelöschte Zwischena…",0,"7ed2f69"],
@@ -33,6 +37,9 @@ repos:{
 ["2026-12-22T22:07:38+01:00","Schlüsselpasswort gleich am Anfang prüfen [skip ci]",0,"1930d6d"],
 ["2026-12-22T20:27:49+01:00","KlarTastatur",0,"ab0c6c1"]],
 "wetter-widget":[
+["2026-12-29T13:59:12+01:00","Gradle nur mit passender Prüfsumme, Rat zum Deinstallieren erst nach echter Prüfung",0,"5d42937"],
+["2026-12-29T13:54:27+01:00","Vergleichsliste mit Werten testen",0,"d7c4a67"],
+["2026-12-29T13:51:39+01:00","Fünf Prognosen im Vergleich, Tippen öffnet Wetter.com, Sonne und Mond",0,"323ed90"],
 ["2026-12-25T12:40:54+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"3d0314d"],
 ["2026-12-25T00:16:36+01:00","Bauen und Signieren getrennt, nur noch mit dem bekannten Schlüssel veröffentlichen",0,"8e8a78c"],
 ["2026-12-24T23:32:26+01:00","Prüfung: Actions auf feste Versionen gelegt",0,"a9cbecc"],
@@ -52,6 +59,10 @@ repos:{
 ["2026-12-22T20:31:01+00:00","Bump org.robolectric:robolectric",0,"5e5a4a9"],
 ["2026-12-22T21:29:59+01:00","Wetter-Widget: drei Widgets, Einstellungen, Update in der App",0,"b0cb933"]],
 "frontierwatch":[
+["2026-12-29T18:48:45+01:00","Eine Sekunde KI: früher zur Weltkugel, Rechenleistung aller KI-Chips als Papierball, Wachstum seit 2023",0,"a5e22bd"],
+["2026-12-29T14:40:42+01:00","Eine Sekunde KI: 3D-Film mit Play statt Scrollen, nur München, weiter bis Minute, Stunde, Tag, Woche, Monat…",0,"17a70af"],
+["2026-12-29T14:06:28+01:00","Eine Sekunde KI: echte Cluster-Größe, Kapitel-Navigation, München neu, Papiermengen nachgemessen",0,"a542395"],
+["2026-12-29T14:06:18+01:00","Schlüssel- und Passwortdateien gesperrt (.gitignore)",0,"1075acf"],
 ["2026-12-28T17:49:12+01:00","FrontierWatch: neue Ansicht „Eine Sekunde KI“ (Schätzfrage mit 3D-Animation)",0,"2ae44a4"],
 ["2026-12-28T05:52:02+00:00","modelle.json aus index.html erneuert",0,"9976922"],
 ["2026-12-28T06:51:47+01:00","FrontierWatch: Stand 28.12.2026",0,"75ef550"],
@@ -66,6 +77,8 @@ repos:{
 ["2026-12-21T14:23:58+01:00","Datenschutz: Schriften lokal statt von Google Fonts",0,"a188651"],
 ["2026-12-17T23:56:52+01:00","FrontierWatch: KI-Lagebild mit Score-Skala in Berufsstufen",0,"8202813"]],
 "ladebuch":[
+["2026-12-29T14:52:21+01:00","Ladungen offline aus Screenshots lesen, Doppeltes erkennen, Beispieldaten nur ohne echte Einträge",0,"34a8572"],
+["2026-12-29T13:59:16+01:00","Datenschutzhinweis, Gradle nur mit passender Prüfsumme, Rat zum Deinstallieren erst nach echter Prüfung, Sc…",0,"4c04f42"],
 ["2026-12-25T12:40:59+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"b34ca51"],
 ["2026-12-25T00:16:49+01:00","Bauen und Signieren getrennt, nur noch mit dem bekannten Schlüssel veröffentlichen",0,"3550fb9"],
 ["2026-12-24T23:31:34+01:00","Prüfung: kein Rückfall auf den alten Schlüssel, ungültige Tage ablehnen, unlesbaren Speicher aufheben, Upda…",0,"e539940"],
@@ -79,6 +92,11 @@ repos:{
 ["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
 ["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2026-12-30T11:29:33+01:00","Wissensgrenze Version 15: 8 neue Fragen, 25 Meldungen, 3 eigene Funde",0,"0524631"],
+["2026-12-29T18:48:47+01:00","Eine Sekunde KI: früher zur Weltkugel, Rechenleistung aller KI-Chips als Papierball, Wachstum seit 2023",0,"d831ea1"],
+["2026-12-29T14:40:44+01:00","Eine Sekunde KI: 3D-Film mit Play statt Scrollen, nur München, weiter bis Minute, Stunde, Tag, Woche, Monat…",0,"4454e85"],
+["2026-12-29T14:06:30+01:00","Eine Sekunde KI: echte Cluster-Größe, Kapitel-Navigation, München neu, Papiermengen nachgemessen",0,"8b1802f"],
+["2026-12-29T14:06:14+01:00","Schlüssel- und Passwortdateien gesperrt (.gitignore)",0,"ffcb204"],
 ["2026-12-29T03:58:59+01:00","Wissensgrenze Version 14: 7 neue Fragen, 29 Meldungen, 3 eigene Funde",0,"65e44c9"],
 ["2026-12-28T17:49:14+01:00","FrontierWatch: neue Ansicht „Eine Sekunde KI“ (Schätzfrage mit 3D-Animation)",0,"80fc7f8"],
 ["2026-12-28T06:51:45+01:00","FrontierWatch: Stand 28.12.2026",0,"3b9befd"],
@@ -107,6 +125,11 @@ repos:{
 ["2026-12-18T10:05:53+01:00","Wissensgrenze Version 4: Ansicht „Angreifen“ mit Kosten je Frage und Untertab Zukunftstechnologien",0,"2fcc39d"],
 ["2026-12-17T22:52:20+01:00","Wissensgrenze Version 2: 93 offene Fragen, Verlauf seit 1900, Neu-Tab, Simulationen",0,"9e54c57"]],
 "Narrhalla-Player":[
+["2026-12-29T18:36:00+01:00","Fokusmodus, Bildschirm drehen, langsamer üben",1,"92a996b"],
+["2026-12-29T13:40:03+00:00","Fokusmodus, Bildschirm drehen und langsamer üben",0,"0bf6f38"],
+["2026-12-29T13:59:17+01:00","Merge remote-tracking branch 'origin/dependabot/github_actions/alles-7a5a078ad4' into claude/sicherheit",1,"232167b"],
+["2026-12-29T13:59:17+01:00","Datenschutzhinweis, Rat zum Deinstallieren erst nach echter Prüfung",0,"566a22e"],
+["2026-12-28T17:26:39+00:00","Bump actions/checkout from 4.4.0 to 7.0.1 in the alles group",0,"3d6b4a0"],
 ["2026-12-25T12:41:07+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss; tar 8 ohne bekannte Lücken",0,"77c8334"],
 ["2026-12-25T00:16:40+01:00","Bauen und Signieren getrennt, nur noch mit dem bekannten Schlüssel veröffentlichen",0,"9cd0b0b"],
 ["2026-12-24T23:32:05+01:00","Prüfung: Offline-Speicher anderer Apps bleibt erhalten, kaputtes Update ersetzt die alte Version nicht, Dow…",0,"e8acc74"],
@@ -168,6 +191,12 @@ repos:{
 ["2026-11-09T22:37:29+00:00","Add Narrhalla Player draft: playback, replay, waveform markers, color groups",0,"ae02c1e"],
 ["2026-11-09T22:37:29+00:00","Add Narrhalla Player draft: playback, replay, waveform markers, color groups",0,"ee927da"]],
 "familien-formularhelfer":[
+["2026-12-29T14:05:22+01:00","Aktualisierte Actions übernommen (#17)",0,"10dabd9"],
+["2026-12-29T14:04:46+01:00","Merge: aktualisierte Actions (#17)",1,"70b047c"],
+["2026-12-29T14:04:20+01:00","Merge remote-tracking branch 'origin/dependabot/npm_and_yarn/native/alles-7b8915fefc' into claude/sicherheit",1,"2fd8747"],
+["2026-12-29T14:04:20+01:00","1.2.0: Signieren in eigenem Job, Tresor wird angeboten, neue Kennung der Android-App, lokale KI nur für die…",0,"ecc2135"],
+["2026-12-28T17:10:38+00:00","Bump the alles group across 1 directory with 5 updates",0,"0f1c781"],
+["2026-12-28T17:10:24+00:00","Bump the alles group with 8 updates",0,"2d8888f"],
 ["2026-12-25T12:58:05+01:00","1.1.1: Bau-Bibliotheken der PC-Version ohne bekannte Lücken",0,"ec06ec3"],
 ["2026-12-25T12:48:23+01:00","Release-Text nennt den Schlüssel der App [skip ci]",0,"724684e"],
 ["2026-12-25T00:16:56+01:00","Bauen und Signieren getrennt, nur noch mit dem bekannten Schlüssel veröffentlichen",0,"bbc043a"],
@@ -192,6 +221,12 @@ repos:{
 ["2026-11-28T21:09:14+00:00","Beamt:innen, Selbstständige und Checkliste aller Formulare",0,"b18f2b6"],
 ["2026-11-28T20:58:43+00:00","Familien-Formularhelfer: Offline-Web-App für Anträge rund um die Geburt",0,"9ae81ed"]],
 "ki-launcher":[
+["2026-12-29T14:21:59+01:00","Modellliste läuft jetzt im Sammellauf mit",0,"a9ba81d"],
+["2026-12-29T14:19:53+01:00","Sicherheit: Signieren getrennt, fremde Programme nur mit Prüfsumme",1,"c4cfa35"],
+["2026-12-29T13:58:07+01:00","Merge remote-tracking branch 'origin/dependabot/github_actions/alles-4af230c318' into sicherheit",1,"db2071c"],
+["2026-12-29T13:58:07+01:00","Sicherheit: Signieren in eigenem Job, llama.cpp und kiwix-serve fürs Handy nur mit passender Prüfsumme, Rat…",0,"ad53d31"],
+["2026-12-29T13:58:01+01:00","Modellliste 28.12.2026: Bonsai 2.5 27B und Bienenelfe-Mini neu",0,"ffe8328"],
+["2026-12-28T01:26:31+00:00","Bump actions/download-artifact from 4.3.0 to 8.0.2 in the alles group",0,"c344196"],
 ["2026-12-25T12:41:02+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"ea8e093"],
 ["2026-12-25T00:16:52+01:00","Bauen und Signieren getrennt, nur noch mit dem bekannten Schlüssel veröffentlichen",0,"1c728c9"],
 ["2026-12-25T00:13:11+01:00","Sicherheit: Coding-Agent vom Handy aus ist ab Werk aus, jeder Befehl wird am PC bestätigt",0,"cadf1e8"],
@@ -239,6 +274,9 @@ repos:{
 ["2026-12-12T21:34:10+01:00","Neues Logo (logo.svg und README-Kopf)",0,"9a33462"],
 ["2026-12-09T14:35:53+01:00","Launcher für lokale KI: PowerShell-Skript und Windows-Programm",0,"2847348"]],
 "RAM-usage-task-manager":[
+["2026-12-29T14:00:19+01:00","Merge remote-tracking branch 'origin/dependabot/github_actions/alles-69c4760bf7' into claude/sicherheit",1,"871aa67"],
+["2026-12-29T13:59:21+01:00","Schlüsseldateien gesperrt",0,"dee9a16"],
+["2026-12-28T12:56:22+00:00","Bump the alles group with 4 updates",0,"42c332e"],
 ["2026-12-24T23:32:29+01:00","Prüfung: Actions auf feste Versionen gelegt",0,"e7ccfc0"],
 ["2026-12-24T20:59:25+01:00","MIT-Lizenz ergänzt [skip ci] (#12)",0,"0bb8a1c"],
 ["2026-12-22T20:32:16+01:00","Bump the alles group with 4 updates (#11)",0,"3c6973b"],
@@ -255,6 +293,10 @@ repos:{
 ["2026-12-08T14:20:29+00:00","Explain where RAM usage comes from",0,"3967e6a"],
 ["2026-11-27T17:30:35+00:00","RamWächter: Windows tool that explains RAM usage",0,"168bde5"]],
 "kopier-check":[
+["2026-12-29T14:00:17+01:00","Veröffentlichen nur noch von main, Dateien austauschen statt Release löschen",0,"3502c33"],
+["2026-12-29T13:59:19+01:00","Merge remote-tracking branch 'origin/dependabot/github_actions/alles-69c4760bf7' into claude/sicherheit",1,"0db8a76"],
+["2026-12-29T13:59:19+01:00","Schlüsseldateien gesperrt",0,"2411241"],
+["2026-12-28T14:56:53+00:00","Bump the alles group with 4 updates",0,"0f2e17a"],
 ["2026-12-24T23:32:21+01:00","Prüfung: Tasten-Spur beim Sperren von Windows löschen, Angaben zur Dauer berichtigt, Actions festgelegt",0,"2b0dcf8"],
 ["2026-12-24T20:59:09+01:00","MIT-Lizenz ergänzt [skip ci] (#6)",0,"fd2b0fc"],
 ["2026-12-21T14:25:41+01:00","Dependabot: Updates gebündelt, Major-Sprünge von Hand",0,"f81fc78"],
@@ -268,6 +310,7 @@ repos:{
 ["2026-12-12T21:18:44+01:00","v1.1: Ergebnis-Karte mit Ablauf, Tasten-Spur (nur RAM), farbiger Verlauf, Einstellungsmenü, Kompaktmodus",0,"a1b4f55"],
 ["2026-12-09T15:00:33+01:00","Kopier-Check: Sticky Note, die Strg+C sichtbar macht",0,"afce8d3"]],
 "Laermwaechter":[
+["2026-12-29T13:59:10+01:00","Gradle nur mit passender Prüfsumme, Rat zum Deinstallieren erst nach echter Prüfung, core-ktx bis zum neuen…",0,"ce02f90"],
 ["2026-12-25T12:40:51+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"d456e24"],
 ["2026-12-25T00:20:19+01:00","Sicherheit: Andere Apps können die Messung nicht mehr starten",0,"da4540a"],
 ["2026-12-25T00:16:33+01:00","Bauen und Signieren getrennt, nur noch mit dem bekannten Schlüssel veröffentlichen",0,"bea440f"],

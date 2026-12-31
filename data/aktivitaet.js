@@ -2,7 +2,7 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2026-12-30T10:30Z",
+stand:"2026-12-31T01:50Z",
 repos:{
 "update-waechter":[
 ["2026-12-25T12:41:05+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"897328e"],
@@ -92,6 +92,7 @@ repos:{
 ["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
 ["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2026-12-31T02:49:22+01:00","Wissensgrenze Version 16: 7 neue Fragen, 22 Meldungen, 3 eigene Funde",0,"1b263ae"],
 ["2026-12-30T11:29:33+01:00","Wissensgrenze Version 15: 8 neue Fragen, 25 Meldungen, 3 eigene Funde",0,"0524631"],
 ["2026-12-29T18:48:47+01:00","Eine Sekunde KI: früher zur Weltkugel, Rechenleistung aller KI-Chips als Papierball, Wachstum seit 2023",0,"d831ea1"],
 ["2026-12-29T14:40:44+01:00","Eine Sekunde KI: 3D-Film mit Play statt Scrollen, nur München, weiter bis Minute, Stunde, Tag, Woche, Monat…",0,"4454e85"],
@@ -191,6 +192,7 @@ repos:{
 ["2026-11-09T22:37:29+00:00","Add Narrhalla Player draft: playback, replay, waveform markers, color groups",0,"ae02c1e"],
 ["2026-11-09T22:37:29+00:00","Add Narrhalla Player draft: playback, replay, waveform markers, color groups",0,"ee927da"]],
 "familien-formularhelfer":[
+["2026-12-30T11:35:46+01:00","Version 1.3.0: Android-App mit neuem Schlüssel auf Hiaselabs, Umzug erklärt",0,"2d75d3d"],
 ["2026-12-29T14:05:22+01:00","Aktualisierte Actions übernommen (#17)",0,"10dabd9"],
 ["2026-12-29T14:04:46+01:00","Merge: aktualisierte Actions (#17)",1,"70b047c"],
 ["2026-12-29T14:04:20+01:00","Merge remote-tracking branch 'origin/dependabot/npm_and_yarn/native/alles-7b8915fefc' into claude/sicherheit",1,"2fd8747"],
@@ -221,6 +223,16 @@ repos:{
 ["2026-11-28T21:09:14+00:00","Beamt:innen, Selbstständige und Checkliste aller Formulare",0,"b18f2b6"],
 ["2026-11-28T20:58:43+00:00","Familien-Formularhelfer: Offline-Web-App für Anträge rund um die Geburt",0,"9ae81ed"]],
 "ki-launcher":[
+["2026-12-30T12:22:23+01:00","Schutzraum: Git-Hooks auf jedem System gesperrt",1,"bd77c7e"],
+["2026-12-30T11:50:42+01:00","Windows: Git-Hooks und Git-Einstellungen nach jedem Befehl prüfen und zurücksetzen",0,"936b99e"],
+["2026-12-30T11:46:29+01:00","Sperre um die gemerkten Ordner",0,"1013327"],
+["2026-12-30T11:46:17+01:00","Schutzraum: Git-Hooks und Git-Einstellungen sind auf jedem System gesperrt, auch unter Windows",0,"9931de4"],
+["2026-12-30T11:45:17+01:00","Schutzraum für den Agenten, YOLO-Modus und geprüfte Offline-Wikipedia",1,"4e6ccbd"],
+["2026-12-30T11:31:27+01:00","Test des Agenten vom Handy aus ohne Schutzraum, der hat eigene Tests",0,"60cad04"],
+["2026-12-30T11:27:42+01:00","Agent: Eingabefeld wieder in voller Breite, Hinweis passt zum gewählten Modus",0,"c77f7a1"],
+["2026-12-30T11:27:14+01:00","Schutzraum unter Linux: neben dem Projekt ist alles nur lesbar, Prüfläufe angepasst",0,"9979c3c"],
+["2026-12-30T11:23:03+01:00","Coding-Agent: Befehle laufen ab Werk im Schutzraum, YOLO-Modus einstellbar",0,"328df10"],
+["2026-12-30T11:17:51+01:00","Offline-Wikipedia am PC: kiwix-serve nur noch in geprüfter Fassung mit hinterlegter Prüfsumme",0,"974500e"],
 ["2026-12-29T14:21:59+01:00","Modellliste läuft jetzt im Sammellauf mit",0,"a9ba81d"],
 ["2026-12-29T14:19:53+01:00","Sicherheit: Signieren getrennt, fremde Programme nur mit Prüfsumme",1,"c4cfa35"],
 ["2026-12-29T13:58:07+01:00","Merge remote-tracking branch 'origin/dependabot/github_actions/alles-4af230c318' into sicherheit",1,"db2071c"],

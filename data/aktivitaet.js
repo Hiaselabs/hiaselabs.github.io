@@ -2,7 +2,7 @@
    repos: je Repo die Commits von main, neueste zuerst: [Zeitpunkt ISO, erste Zeile der Nachricht (bei Merges der PR-Titel), 1 = Merge, Kurz-SHA].
    Die Grafik zählt nur Commits ohne Merge; Merges zählen für „zuletzt geändert“. Die Seite ergänzt neue Commits live von GitHub. */
 window.HLA={
-stand:"2027-01-01T02:24Z",
+stand:"2027-01-02T01:50Z",
 repos:{
 "update-waechter":[
 ["2026-12-25T12:41:05+01:00","Update-Hinweis warnt vorher, wenn erst gesichert und neu installiert werden muss",0,"897328e"],
@@ -92,6 +92,7 @@ repos:{
 ["2026-12-21T13:17:44+01:00","Neuer Signierschlüssel (passwortgeschützt), Passwort nur noch als Secret",0,"adb577f"],
 ["2026-12-21T11:28:06+01:00","Ladebuch: Web-App und Android-App mit automatischem APK-Build",0,"c7556b3"]],
 "wissensgrenze":[
+["2027-01-02T02:49:16+01:00","Wissensgrenze Version 18: 6 neue Fragen, 18 Meldungen, 3 eigene Funde, Gen-Reparatur nach Maß",0,"0b764ce"],
 ["2027-01-01T03:23:19+01:00","Wissensgrenze Version 17: 6 neue Fragen, 23 Meldungen, 3 eigene Funde, Jahreswechsel auf 2027",0,"9707b4f"],
 ["2026-12-31T02:49:22+01:00","Wissensgrenze Version 16: 7 neue Fragen, 22 Meldungen, 3 eigene Funde",0,"1b263ae"],
 ["2026-12-30T11:29:33+01:00","Wissensgrenze Version 15: 8 neue Fragen, 25 Meldungen, 3 eigene Funde",0,"0524631"],
